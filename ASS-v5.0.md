@@ -1,4 +1,4 @@
-StrictMode is a concept currently in the planning phase within the libass dev team. It would be a header in the ASS file that would change parsing to allow new tags to be used, and old VSFilter-emulation quirks to be skipped.
+ASS v5.0 is a concept currently in the planning phase within the libass dev team. It would be triggered by a version header, and would change parsing to allow new tags to be used, and old VSFilter-emulation quirks to be skipped.
 
 Planned features
 ================
