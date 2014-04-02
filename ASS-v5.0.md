@@ -7,3 +7,4 @@ Planned features
 * Remove all VSFilter-compat hacks
 * Four-point text distortion
 * Vertical spacing tag (\fspy)
+* Escape character using backslashes (e.g. `\\N`, `\{`)
