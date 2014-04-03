@@ -12,7 +12,7 @@ Planned features
 * No \be
 * Sane \blur
 * Sane layering (sane from a user's perspective; not merely easy to implement)
-* Differentiating between sign typesetting and normal subtitles (beware: animated normal subtitles)
+* Differentiate between sign typesetting and normal subtitles (beware: animated normal subtitles)
   * color matching: signs should match video, subtitles screen?
   * font hinting: probably no hinting for signs, subtitles possibly hinted?
   * rescaling: ideally, signs rendered and blended at video resolution before the video is rescaled; subtitles rendered and blended at display (or indeed any) resolution
