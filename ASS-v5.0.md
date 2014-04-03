@@ -9,6 +9,7 @@ Planned features
 * Vertical spacing tag (\fspy)
 * Escape character using backslashes (e.g. `\\N`, `\{`)
 * Well-defined semantics for \fs and font hinting
+* Well-defined semantics for colors
 * No \be
 * Sane \blur
 * Sane layering (sane from a user's perspective; not merely easy to implement)
