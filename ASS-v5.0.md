@@ -18,3 +18,4 @@ Planned features
   * font hinting: probably no hinting for signs, subtitles possibly hinted?
   * rescaling: ideally, signs rendered and blended at video resolution before the video is rescaled; subtitles rendered and blended at display (or indeed any) resolution
 * Clean up the karaoke tags?
+* Easy text replacement syntax (no need for multiple tracks to en/disable honorifics)
