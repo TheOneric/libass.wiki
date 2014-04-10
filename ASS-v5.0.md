@@ -5,7 +5,7 @@ Planned features
 * Completely spec out everything *before* implementation
 * Native, fast, easy, flexible gradient support
 * Remove all VSFilter-compat hacks
-* Four-point text distortion
+* Corner pinning
 * Vertical spacing tag (\fspy)
 * Escape character using backslashes (e.g. `\\N`, `\{`)
 * Well-defined semantics for \fs and font hinting
@@ -19,3 +19,5 @@ Planned features
   * rescaling: ideally, signs rendered and blended at video resolution before the video is rescaled; subtitles rendered and blended at display (or indeed any) resolution
 * Clean up the karaoke tags?
 * Easy text replacement syntax (no need for multiple tracks to en/disable honorifics)
+* Bitmap graphics support
+  * Use text as a mask over a bitmap texture
