@@ -28,3 +28,4 @@ Planned features
 * Event overhaul: Remove unnecessary fields that have been moved to tags
   * Remove old `Effects`
   * Repurpose `Effects` field as general arbitrary metadata field (ignored by renderer; used by scripts and authoring tools as they like [Aegisub should decide standards for use?])
+* Millisecond precision in timestamps (`00:00:00.000`)
