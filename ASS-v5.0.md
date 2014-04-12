@@ -6,12 +6,13 @@ Planned features
 * Native, fast, easy, flexible gradient support
 * Remove all VSFilter-compat hacks
 * Corner pinning
-* Vertical spacing tag (\fspy)
+* Vertical spacing tag (`\fspy`)
 * Escape character using backslashes (e.g. `\\N`, `\{`)
-* Well-defined semantics for \fs and font hinting
+* Well-defined semantics for `\fs` and font hinting
+  * `\fs` defines font height, not line height
 * Well-defined semantics for colors
-* No \be
-* Sane \blur
+* No `\be`
+* Sane `\blur`
 * Sane layering (sane from a user's perspective; not merely easy to implement)
 * Differentiate between sign typesetting and normal subtitles (beware: animated normal subtitles)
   * color matching: signs should match video, subtitles screen?
@@ -21,9 +22,9 @@ Planned features
 * Easy text replacement syntax (no need for multiple tracks to en/disable honorifics)
 * Bitmap graphics support
   * Use text as a mask over a bitmap texture
-* Styles overhaul: Reduce to 2 fields: Style name and overrides, which are parsed as if in a {} before each line with the style (e.g. `Default,\fnCommie Sans`)
+* Styles overhaul: Reduce to 2 fields: Style name and overrides, which are parsed as if in a `{}` at the start of each line with the style (e.g. `Default,\fnCommie Sans`)
   * Move Margins to an override tag; allow all 4 sides to have margins, instead of 3
   * Move Layer to an override tag
 * Event overhaul: Remove unnecessary fields that have been moved to tags
-  * Remove old "Effects"
-  * Repurpose "Effects" field as general arbitrary metadata field (ignored by renderer; used by scripts and authoring tools as they like [Aegisub should decide standards for use?])
+  * Remove old `Effects`
+  * Repurpose `Effects` field as general arbitrary metadata field (ignored by renderer; used by scripts and authoring tools as they like [Aegisub should decide standards for use?])
