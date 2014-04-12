@@ -26,4 +26,4 @@ Planned features
   * Move Layer to an override tag
 * Event overhaul: Remove unnecessary fields that have been moved to tags
   * Remove old "Effects"
-  * Repurpose "Effects" field as general space-separated metadata, like HTML `class` (also replaces Actor)
+  * Repurpose "Effects" field as general arbitrary metadata field (ignored by renderer; used by scripts and authoring tools as they like [Aegisub should decide standards for use?])
