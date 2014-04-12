@@ -21,8 +21,9 @@ Planned features
 * Easy text replacement syntax (no need for multiple tracks to en/disable honorifics)
 * Bitmap graphics support
   * Use text as a mask over a bitmap texture
-* Styles overhaul: Reduce to 3 fields: Style name and overrides, which are parsed as if in a {} before each line with the style (e.g. `Default,\fnCommie Sans`)
+* Styles overhaul: Reduce to 2 fields: Style name and overrides, which are parsed as if in a {} before each line with the style (e.g. `Default,\fnCommie Sans`)
   * Move Margins to an override tag; allow all 4 sides to have margins, instead of 3
   * Move Layer to an override tag
-* Remove old "Effects"
-* Repurpose "Effects" field as general space-separated metadata, like HTML `class`
+* Event overhaul: Remove unnecessary fields that have been moved to tags
+  * Remove old "Effects"
+  * Repurpose "Effects" field as general space-separated metadata, like HTML `class` (also replaces Actor)
