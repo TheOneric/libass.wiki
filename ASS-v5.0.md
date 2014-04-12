@@ -29,3 +29,6 @@ Planned features
   * Remove old `Effects`
   * Repurpose `Effects` field as general arbitrary metadata field (ignored by renderer; used by scripts and authoring tools as they like [Aegisub should decide standards for use?])
 * Millisecond precision in timestamps (`00:00:00.000`)
+* Move \move to \t-ing \pos
+* Provide methods for specifying paths; keyframing
+  * Avoid loads and loads of events for moving around a line
