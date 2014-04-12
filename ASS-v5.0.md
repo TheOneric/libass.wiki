@@ -21,3 +21,4 @@ Planned features
 * Easy text replacement syntax (no need for multiple tracks to en/disable honorifics)
 * Bitmap graphics support
   * Use text as a mask over a bitmap texture
+* Styles overhaul: Reduce to 3 fields: Style name, margins, and general override tags (e.g. `Default,15/15/15,\fnCommie Sans`)
