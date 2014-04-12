@@ -21,5 +21,6 @@ Planned features
 * Easy text replacement syntax (no need for multiple tracks to en/disable honorifics)
 * Bitmap graphics support
   * Use text as a mask over a bitmap texture
-* Margins: allow a different margin for top and bottom
-* Styles overhaul: Reduce to 3 fields: Style name, margins, and general override tags (e.g. `Default,15/15/15/15,\fnCommie Sans`)
+* Styles overhaul: Reduce to 3 fields: Style name and overrides, which are parsed as if in a {} before each line with the style (e.g. `Default,\fnCommie Sans`)
+  * Move Margins to an override tag; allow all 4 sides to have margins, instead of 3
+  * Move Layer to an override tag
