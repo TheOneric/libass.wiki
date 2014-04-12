@@ -32,3 +32,4 @@ Planned features
 * Move \move to \t-ing \pos
 * Provide methods for specifying paths; keyframing
   * Avoid loads and loads of events for moving around a line
+  * Animate text along a Drawing-style path?
