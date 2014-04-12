@@ -24,3 +24,5 @@ Planned features
 * Styles overhaul: Reduce to 3 fields: Style name and overrides, which are parsed as if in a {} before each line with the style (e.g. `Default,\fnCommie Sans`)
   * Move Margins to an override tag; allow all 4 sides to have margins, instead of 3
   * Move Layer to an override tag
+* Remove old "Effects"
+* Repurpose "Effects" field as general space-separated metadata, like HTML `class`
