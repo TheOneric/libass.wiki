@@ -11,6 +11,7 @@ Planned features
 * Well-defined semantics for `\fs` and font hinting
   * `\fs` defines font height, not line height
 * Well-defined semantics for colors
+* Well-defined and sane behavior and ordering of margins, rotations, shears etc.
 * No `\be`
 * Sane `\blur`
 * Sane layering (sane from a user's perspective; not merely easy to implement)
