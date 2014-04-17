@@ -5,6 +5,7 @@ This feature allows authors to provide multiple versions of their subtitles with
 - General localization (`lo`)
 - TL notes (`nt`)
 - Light typesetting (`lt`)
+
 Using these types is not required, but it allows users to more easily set presets in their player configuration, and the standard is expected to expand over time.
 # Headers
 Format:
