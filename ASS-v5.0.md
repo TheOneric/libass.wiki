@@ -8,6 +8,7 @@ Planned features
 * Corner pinning
 * Vertical spacing tag (`\fspy`)
 * Escape character using backslashes (e.g. `\\N`, `\{`)
+  * Unicode escaping, e.g. `\u2764` to encode ❤
 * Well-defined semantics for `\fs` and font hinting
   * `\fs` defines font height, not line height
 * Well-defined semantics for colors
