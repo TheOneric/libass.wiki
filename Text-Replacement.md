@@ -12,5 +12,5 @@ Replacement: Honorifics,Enable or disable -kun\, -chan\, etc…,hr
 ```
 # Event syntax
 ```
-Could you come over here, <hr+Mr. >Nagoyama<hr--san>?
+Could you come over here, <hr-Mr. >Nagoyama<hr+-san>?
 ```
