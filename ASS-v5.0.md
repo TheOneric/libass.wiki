@@ -1,4 +1,4 @@
-ASS v5.0 is a concept currently in the planning phase within the libass dev team. It would be triggered by a version header, and would change parsing to allow new tags to be used, and old VSFilter-emulation quirks to be skipped.
+ASS v5.0 is a concept currently in the planning phase within the libass dev team. It would be triggered by a version header, and would change parsing to allow new tags to be used, and old VSFilter-emulation quirks to be skipped. The current draft of the specification is available [on this wiki](https://github.com/libass/libass/wiki/ASSv5-Specification).
 
 Planned features
 ================
@@ -35,3 +35,5 @@ Planned features
 * Provide methods for specifying paths; keyframing
   * Avoid loads and loads of events for moving around a line
   * Animate text along a Drawing-style path?
+* Don't be stupid about scaling
+  * Same script works fine on 720p or 1080p files (and beyond!)
