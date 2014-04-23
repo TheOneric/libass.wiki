@@ -4,6 +4,7 @@ Planned features
 ================
 * Completely spec out everything *before* implementation
 * Native, fast, easy, flexible gradient support
+  * Simple linear (with direction specifier) and radial (with center specifier) with multiple stops, similar to CSS3
 * Remove all VSFilter-compat hacks
 * Corner pinning
 * Vertical spacing tag (`\fspy`)
