@@ -37,3 +37,6 @@ Planned features
   * Animate text along a Drawing-style path?
 * Don't be stupid about scaling
   * Same script works fine on 720p or 1080p files (and beyond!)
+* `\a` tag (no `1-4`) representing the alpha of all 3 bitmaps, applied after compositing
+  * `\fad` will use this
+  * This is almost certainly what you want anyway
