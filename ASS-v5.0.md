@@ -42,3 +42,4 @@ Planned features
   * `\fad` will use this
   * This is almost certainly what you want anyway
 * Put text on a path easily
+* All arguments are enclosed in (parens) for consistency.
