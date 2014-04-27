@@ -41,3 +41,4 @@ Planned features
 * `\a` tag (no `1-4`) representing the alpha of all 3 bitmaps, applied after compositing
   * `\fad` will use this
   * This is almost certainly what you want anyway
+* Put text on a path easily
