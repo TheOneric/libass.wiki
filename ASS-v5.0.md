@@ -16,6 +16,7 @@ Planned features
 * Well-defined and sane behavior and ordering of margins, rotations, shears etc.
 * No `\be`
 * Sane `\blur`
+* Clip mask blur
 * Sane layering (sane from a user's perspective; not merely easy to implement)
 * Differentiate between sign typesetting and normal subtitles (beware: animated normal subtitles)
   * color matching: signs should match video, subtitles screen?
