@@ -12,7 +12,7 @@ Unlike old ASS, scripts are always in UTF-8. Unlike old ASS, text shaping works 
 
 An optional BOM before that is permitted.
 
-After that, any line starting with ``;`` (and no whitespace before that) is treated as comment.
+After that, any line starting with ``#`` (and no whitespace before that) is treated as comment. Unlike old ASS, we use ``#`` instead of ``;``, because ASSv5 is hip and modern.
 
 # Fields
 
