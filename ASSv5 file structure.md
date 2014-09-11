@@ -8,7 +8,7 @@ Unlike old ASS, scripts are always in UTF-8. Unlike old ASS, text shaping works 
 [Script Info v5+]
 ```
 
-(The version in the header line is new. Rationale: we're not compatible to old ASS anyway we don't want to force to use the same parser for old ASS and ASSv5. libass doesn't even parse the ``ScriptType`` header.)
+(The version in the header line is new. Rationale: we're not compatible to old ASS anyway, and we don't want to force to use the same parser for old ASS and ASSv5. libass doesn't even parse the ``ScriptType`` header.)
 
 An optional BOM before that is permitted.
 
