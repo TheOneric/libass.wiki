@@ -1,0 +1,108 @@
+(Assumes familiarity with old ASS.)
+
+# Header
+
+Unlike old ASS, scripts are always in UTF-8. Unlike old ASS, text shaping works as "expected", and the VSFilter hacks wrt. override tags are not applied. Each file must start with the following line:
+
+```
+[Script Info v5+]
+```
+
+(The version in the header line is new. Rationale: we're not compatible to old ASS anyway we don't want to force to use the same parser for old ASS and ASSv5. libass doesn't even parse the ``ScriptType`` header.)
+
+An optional BOM before that is permitted.
+
+After that, any line starting with ``;`` (and no whitespace before that) is treated as comment.
+
+# Fields
+
+The rest of the file consists of fields in the form of ``FieldName: rest``. Defined fields are listed as follows. The ``rest`` is field specific. Often, it will be a comma separated list of parameters.
+
+## PlayResX/Y
+
+PlayResX and PlayResY work similar as in old ASS:
+
+```
+PlayResX: 1280
+PlayResY: 720
+```
+
+This defines the virtual script resolution, used for absolute positioning. The virtual canvas is basically expanded to the video display size. Unlike as in old ASS and VShitler, mismatching video and script aspect does not lead to the script being stretched. Instead, the script canvas is letter-boxed. For anamorphic video, the display size is considered, and the storage size has no influence on anything.
+
+## Style
+
+There can be multiple style fields:
+
+```
+Style: default, \fn(Adobe Bloated Slow Sans)
+```
+
+The first field is the style name. It can contain any characters with code points ``>= 32``, and excluding the characters ``,``, ``(``, ``)``.
+
+The second and last field contains 0 or more style override tags (defined later). Not all tags are allowed in styles (e.g. ``\pos`` is not, because it makes no sense). The tag documentation documents for each tag whether it can appear in a style.
+
+Each style field defines a new style. Duplicate names are not allowed. If they happen anyway, later styles with the same name must be ignored, and the library can output a warning. Note that there is no explicit style section. There is no ``Format:`` header either.
+
+## Events
+
+Each ``Event`` field defines a timed text event:
+
+```
+Event: 00:00:01.000,00:00:02.000,dialogue,{\style(some style)}Hello world!
+```
+
+The 1st and 2nd fields contain the timestamp in ``hh:mm:ss.mmm`` format. This is similar to old ASS, but with milliseconds precision, and two digits for hours.
+
+Note: for further discussion of the ASSv5 spec, it should be made clear that no event shall influence another non-overlapping event. (With the possible exception of dialogue collision handling.)
+
+The 2nd field describes the event type:
+*  ``dialogue``: normal dialogue text
+* ``ts``: typesetting (TODO: explain the significance of this)
+* ``comment``: ignored, can be dropped completely by renderer
+
+(TODO: how to treat unknown event types?)
+
+The 4th and last field contains the event text. The event text is displayed as it exists in the file, with the following additional processing:
+* Text between ``{`` and ``}`` is specially interpreted. Like with old ASS, all text inside of it is interpreted as comment, except that ``\`` starts override tags.
+* Outside of ``{`` and ``}``, only ``\\N`` and ``\{`` are interpreted. (TODO: really?)
+
+Like with styles, there is no separate event section.
+
+There is no forward referencing for styles. If anything is forward referenced in an event, the parser can treat it as not existing.
+
+# Override tags
+
+Tags can appear in ``Style:`` fields (2nd field) and ``Event:`` fields (4th field, inside of ``{`` and ``}`` regions). They always start with ``\``, and are followed by a tag identifier (which consists of ASCII ``a-z`` only). Optionally, the tag identifier can be followed by a parameter list opened with ``(`` and closed with ``)``. Unlike in old ASS, even tags with a single parameter the ``(`` is required.
+
+Tags can be nested.
+
+## Italics
+
+```
+\i(mode)
+```
+
+If mode is ``0``, switch to italics mode, if it's ``1``, disable italics mode.
+
+This tag can appear in styles.
+
+TODO: this should document all tags. In particular, if you have a random idea, start by specifying the damn tag, with all its corner cases and all questions answered.
+
+# Matroska mapping
+
+The codec ID is ``S/BUTT``. Muxers converting ASSv5 files to subtitle tracks shall copy the first line and all fields except ``Event`` into the CodecPrivate element. ``Event`` fields must be parsed and processed in the following way:
+1. Drop the ``Event: `` prefix.
+2. Parse and drop the timestamps; they are transferred as Matroska timecode and block duration.
+3. Prefix the line number.
+
+For example, this:
+```
+Event: 00:00:01.000,00:00:02.000,dialogue,{\style(some style)}Hello world!
+```
+Becomes:
+```
+123,dialogue,{\style(some style)}Hello world!
+```
+(123 is the original line number.)
+
+This is somewhat similar to old ASS. Unlike old ASS, ``Event`` is the only kind of line that can be timed and can appear in packets.
