@@ -22,13 +22,13 @@ Sections are abolished. Styles and events are special fields.
 
 Some global ordering is imposed on the fields: after the first ``Event`` field, no other fields are allowed. (Rationale: solves forward-reference issues, and ensures that Matroska muxing/demuxing doesn't change the file contents.)
 
-## PlayResX/Y
+## ScriptResX/Y
 
-PlayResX and PlayResY work similar as in old ASS:
+ScriptResX and ScriptResY work similar as PlayResX/Y in old ASS:
 
 ```
-PlayResX: 1280
-PlayResY: 720
+ScriptResX: 1280
+ScriptResY: 720
 ```
 
 This defines the virtual script resolution, used for absolute positioning. The virtual canvas is basically expanded to the video display size. Unlike as in old ASS and VShitler, mismatching video and script aspect does not lead to the script being stretched. Instead, the script canvas is letter-boxed. For anamorphic video, the display size is considered, and the storage size has no influence on anything.
