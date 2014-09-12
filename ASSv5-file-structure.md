@@ -18,6 +18,10 @@ After that, any line starting with ``#`` (and no whitespace before that) is trea
 
 The rest of the file consists of fields in the form of ``FieldName: rest``. Defined fields are listed as follows. The ``rest`` is field specific. Often, it will be a comma separated list of parameters.
 
+Sections are abolished. Styles and events are special fields.
+
+Some global ordering is imposed on the fields: after the first ``Event`` field, no other fields are allowed. (Rationale: solves forward-reference issues, and ensures that Matroska muxing/demuxing doesn't change the file contents.)
+
 ## PlayResX/Y
 
 PlayResX and PlayResY work similar as in old ASS:
@@ -69,8 +73,6 @@ The 4th and last field contains the event text. The event text is displayed as i
 * Outside of ``{`` and ``}``, only ``\\N`` and ``\{`` are interpreted. (TODO: really?)
 
 Like with styles, there is no separate event section.
-
-There is no forward referencing for styles. If anything is forward referenced in an event, the parser can treat it as not existing.
 
 # Override tags
 
