@@ -60,6 +60,8 @@ The 3rd field describes the event type:
 * ``ts``: typesetting (TODO: explain the significance of this)
 * ``comment``: ignored, can be dropped completely by renderer
 
+(Rationale: this avoids 1. having an extra section for events (like ASSv4), and 2. the muxer only has to know and understand the ``Event:`` field when packetizing the file. This is simpler than the alternatives.)
+
 (TODO: how to treat unknown event types?)
 
 The 4th and last field contains the event text. The event text is displayed as it exists in the file, with the following additional processing:
