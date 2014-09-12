@@ -86,7 +86,7 @@ Tags can be nested.
 \i(mode)
 ```
 
-If mode is ``0``, switch to italics mode, if it's ``1``, disable italics mode.
+If mode is ``1``, switch to italics mode, if it's ``0``, disable italics mode.
 
 This tag can appear in styles.
 
