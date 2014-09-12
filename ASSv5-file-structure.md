@@ -90,6 +90,18 @@ If mode is ``1``, switch to italics mode, if it's ``0``, disable italics mode.
 
 This tag can appear in styles.
 
+## Styles
+
+```
+\style(name)
+```
+
+Apply a style previously defined with ``Style:``. This tag discards previous style overrides. (Rationale: simpler, because we don't have to define and implement "merging" of styles.)
+
+This tag can appear in styles.
+
+## Other tags
+
 TODO: this should document all tags. In particular, if you have a random idea, start by specifying the damn tag, with all its corner cases and all questions answered.
 
 # Matroska mapping
