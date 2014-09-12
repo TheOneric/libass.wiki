@@ -55,7 +55,7 @@ The 1st and 2nd fields contain the timestamp in ``hh:mm:ss.mmm`` format. This is
 
 Note: for further discussion of the ASSv5 spec, it should be made clear that no event shall influence another non-overlapping event. (With the possible exception of dialogue collision handling.)
 
-The 2nd field describes the event type:
+The 3rd field describes the event type:
 *  ``dialogue``: normal dialogue text
 * ``ts``: typesetting (TODO: explain the significance of this)
 * ``comment``: ignored, can be dropped completely by renderer
