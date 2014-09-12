@@ -74,11 +74,20 @@ The 4th and last field contains the event text. The event text is displayed as i
 
 Like with styles, there is no separate event section.
 
+
 # Override tags
 
-Tags can appear in ``Style:`` fields (2nd field) and ``Event:`` fields (4th field, inside of ``{`` and ``}`` regions). They always start with ``\``, and are followed by a tag identifier (which consists of ASCII ``a-z`` only). Optionally, the tag identifier can be followed by a parameter list opened with ``(`` and closed with ``)``. Unlike in old ASS, even tags with a single parameter the ``(`` is required.
+Tags can appear in ``Style:`` fields (2nd field) and ``Event:`` fields (4th field, inside of ``{`` and ``}`` regions). They always start with ``\``, and are followed by a tag identifier (which consists of ASCII ``a-z`` only). Tags taking multiple parameters, or a single string parameter, are followed by a parameter list opened with ``(`` and closed with ``)``. Tags taking a single boolean or numeric argument may optionally drop the parens.
 
 Tags can be nested.
+
+## Option types
+### Booleans
+Boolean arguments may be either ``+`` (true) or ``-`` (false).
+### Integers
+Integers are expressed as base 10. Leading zeroes are ignored.
+### Floating Point
+Floating point values are expressed as base 10, and may use E-notation.
 
 ## Italics
 
@@ -86,7 +95,7 @@ Tags can be nested.
 \i(mode)
 ```
 
-If mode is ``1``, switch to italics mode, if it's ``0``, disable italics mode.
+``mode`` is a boolean enabling or disabling italics.
 
 This tag can appear in styles.
 
