@@ -119,7 +119,7 @@ The codec ID is ``S_TEXT/BUTT``. Muxers converting ASSv5 files to subtitle track
 
 1. Drop the ``Event: `` prefix.
 2. Parse and drop the timestamps; they are transferred as Matroska timecode and block duration.
-3. Prefix the line number.
+3. Prefix the event number (the first event in the file has number 0, the second is 1, etc.)
 4. Write as Matroska packet
 
 For example, this:
@@ -130,6 +130,6 @@ Becomes:
 ```
 123,dialogue,{\style(some style)}Hello world!
 ```
-(123 is the original line number.)
+(Assuming this is the 123th event.)
 
 This is somewhat similar to old ASS. Unlike old ASS, ``Event`` is the only kind of line that can be timed and can appear in packets.
