@@ -1,26 +1,27 @@
 (Assumes familiarity with old ASS.)
 
+# Text format
+All ASSv5 files are UTF-8 text, with no BOM. All lines in ASSv5 end with U+000A LINE FEED; U+000D is invalid and may cause unexpected behavior.
+
 # Header
 
-Unlike old ASS, scripts are always in UTF-8. Unlike old ASS, text shaping works as "expected", and the VSFilter hacks wrt. override tags are not applied. Each file must start with the following line:
+Unlike old ASS, text shaping works as "expected", and the VSFilter hacks wrt. override tags are not applied. Each file must start with the following line:
 
 ```
-[Script Info v5+]
+[Script Info v5]
 ```
 
 (The version in the header line is new. Rationale: we're not compatible to old ASS anyway, and we don't want to force parsers to use the same code for old ASS and ASSv5, since the differences are too big anyway. libass doesn't even parse the ``ScriptType`` header.)
 
-An optional BOM before that is permitted.
-
-After that, any line starting with ``#`` (and no whitespace before that) is treated as comment. Unlike old ASS, we use ``#`` instead of ``;``, because ASSv5 is hip and modern.
+After that, any line starting with ``#`` (and no whitespace before that) is treated as comment and not parsed. Unlike old ASS, we use ``#`` instead of ``;``, because ASSv5 is hip and modern.
 
 # Fields
 
-The rest of the file consists of fields in the form of ``FieldName: rest``. Defined fields are listed as follows. The ``rest`` is field specific. Often, it will be a comma separated list of parameters.
+The rest of the file consists of fields in the form of ``FieldName: value``. Defined fields are listed as follows. The ``value`` is field specific. Often, it will be a comma separated list of parameters.
 
 Sections are abolished. Styles and events are special fields.
 
-Some global ordering is imposed on the fields: after the first ``Event`` field, no other fields are allowed. (Rationale: solves forward-reference issues, and ensures that Matroska muxing/demuxing doesn't change the file contents.)
+Some global ordering is imposed on the fields: after the first ``Event`` field, no other fields are allowed. This solves forward-reference issues, and ensures that Matroska muxing/demuxing doesn't change the file contents.
 
 ## ScriptResX/Y
 
@@ -31,7 +32,7 @@ ScriptResX: 1280
 ScriptResY: 720
 ```
 
-This defines the virtual script resolution, used for absolute positioning. The virtual canvas is basically expanded to the video display size. Unlike as in old ASS and VShitler, mismatching video and script aspect does not lead to the script being stretched. Instead, the script canvas is letter-boxed. For anamorphic video, the display size is considered, and the storage size has no influence on anything.
+This defines the virtual script resolution, used for absolute positioning. The virtual canvas is basically expanded to the video display size. Unlike as in old ASS and VSFilter, mismatching video and script aspect does not lead to the script being stretched. Instead, the script canvas is letter-boxed. For anamorphic video, the display size is considered, and the video storage size has no influence on anything.
 
 ## Style
 
@@ -45,7 +46,7 @@ The first field is the style name. It can contain any characters with code point
 
 The second and last field contains 0 or more style override tags (defined later). Not all tags are allowed in styles (e.g. ``\pos`` is not, because it makes no sense). The tag documentation documents for each tag whether it can appear in a style.
 
-Each style field defines a new style. Duplicate names are not allowed. If they happen anyway, later styles with the same name must be ignored, and the library can output a warning. Note that there is no explicit style section. There is no ``Format:`` header either.
+Each style field defines a new style. Duplicate names are not allowed. If they happen anyway, later styles with the same name must be ignored, and the library may output a warning. Note that there is no explicit style section or ``Format:`` header.
 
 ## Events
 
@@ -60,9 +61,8 @@ The 1st and 2nd fields contain the timestamp in ``hh:mm:ss.mmm`` format. This is
 Note: for further discussion of the ASSv5 spec, it should be made clear that no event shall influence another non-overlapping event. (With the possible exception of dialogue collision handling.)
 
 The 3rd field describes the event type:
-*  ``dialogue``: normal dialogue text
+* ``dialogue``: normal dialogue text
 * ``sign``: typesetting (TODO: explain the significance of this)
-* ``comment``: ignored, can be dropped completely by renderer
 
 (Rationale: this avoids 1. having an extra section for events (like ASSv4), and 2. the muxer only has to know and understand the ``Event:`` field when packetizing the file. This is simpler than the alternatives.)
 
@@ -73,7 +73,6 @@ The 4th and last field contains the event text. The event text is displayed as i
 * Outside of ``{`` and ``}``, only ``\\N`` and ``\{`` are interpreted. (TODO: really?)
 
 Like with styles, there is no separate event section.
-
 
 # Override tags
 
@@ -119,7 +118,7 @@ The codec ID is ``S_TEXT/BUTT``. Muxers converting ASSv5 files to subtitle track
 
 1. Drop the ``Event: `` prefix.
 2. Parse and drop the timestamps; they are transferred as Matroska timecode and block duration.
-3. Prefix the event number (the first event in the file has number 0, the second is 1, etc.)
+3. Prefix the zero-indexed event number (the first event in the file has number 0, the second is 1, etc.)
 4. Write as Matroska packet
 
 For example, this:
