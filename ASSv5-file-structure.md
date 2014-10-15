@@ -114,7 +114,7 @@ TODO: this should document all tags. In particular, if you have a random idea, s
 
 # Matroska mapping
 
-The codec ID is ``S_TEXT/BUTT``. Muxers converting ASSv5 files to subtitle tracks shall copy the first line and all fields except ``Event`` into the CodecPrivate element. Each ``Event`` field must be parsed and processed in the following way:
+The codec ID is ``S_TEXT/BUTTMADINSANE``. Muxers converting ASSv5 files to subtitle tracks shall copy the first line and all fields except ``Event`` into the CodecPrivate element. Each ``Event`` field must be parsed and processed in the following way:
 
 1. Drop the ``Event: `` prefix.
 2. Parse and drop the timestamps; they are transferred as Matroska timecode and block duration.
