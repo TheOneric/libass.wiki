@@ -78,7 +78,9 @@ Like with styles, there is no separate event section.
 
 Tags can appear in ``Style:`` fields (2nd field) and ``Event:`` fields (4th field, inside of ``{`` and ``}`` regions). They always start with ``\``, and are followed by a tag identifier (which consists of ASCII ``a-z`` only). Tags taking multiple parameters, or a single string parameter, are followed by a parameter list opened with ``(`` and closed with ``)``. Tags taking a single boolean or numeric argument may optionally drop the parens.
 
-Tags can be nested.
+Some tags can be nested.
+
+All tags other than ``\style`` have default values, which are used if no value is specified in the event or in any style it includes.
 
 ## Option types
 ### Booleans
@@ -88,15 +90,23 @@ Integers are expressed as base 10. Leading zeroes are ignored.
 ### Floating Point
 Floating point values are expressed as base 10, and may use E-notation.
 
+## Positioning
+
+```
+\pos()
+\pos(x, y)
+```
+
+In the first form, this tag disables positioning. This is the default. (FIXME: Explain what this means)
+In the second form, ``x`` and ``y`` are floating-point numbers representing the line's position on-screen.
+
 ## Italics
 
 ```
 \i(mode)
 ```
 
-``mode`` is a boolean enabling or disabling italics.
-
-This tag can appear in styles.
+``mode`` is a boolean enabling or disabling italics. It defaults to false.
 
 ## Styles
 
@@ -104,9 +114,9 @@ This tag can appear in styles.
 \style(name)
 ```
 
-Apply a style previously defined with ``Style:``. This tag discards previous style overrides. (Rationale: simpler, because we don't have to define and implement "merging" of styles.)
+Apply a style previously defined with ``Style:``. This tag acts as if the content of the specified style had been included directly instead of the ``\style`` tag. 
 
-This tag can appear in styles.
+This tag can appear in styles. When used in styles, it can only reference styles that have already been defined.
 
 ## Other tags
 
