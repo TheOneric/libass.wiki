@@ -53,10 +53,10 @@ Each style field defines a new style. Duplicate names are not allowed. If they h
 Each ``Event`` field defines a timed text event:
 
 ```
-Event: 00:00:01.000,00:00:02.000,dialogue,{\style(some style)}Hello world!
+Event: 1000,2000,dialogue,{\style(some style)}Hello world!
 ```
 
-The 1st and 2nd fields contain the timestamp in ``hh:mm:ss.mmm`` format. This is similar to old ASS, but with milliseconds precision, and two digits for hours.
+The 1st and 2nd fields contain the event's start and end timestamps decimal integer milliseconds.
 
 Note: for further discussion of the ASSv5 spec, it should be made clear that no event shall influence another non-overlapping event. (With the possible exception of dialogue collision handling.)
 
@@ -133,7 +133,7 @@ The codec ID is ``S_TEXT/BUTTMADINSANE``. Muxers converting ASSv5 files to subti
 
 For example, this:
 ```
-Event: 00:00:01.000,00:00:02.000,dialogue,{\style(some style)}Hello world!
+Event: 1000,2000,dialogue,{\style(some style)}Hello world!
 ```
 Becomes:
 ```
