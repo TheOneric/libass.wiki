@@ -82,45 +82,7 @@ Some tags can be nested.
 
 All tags other than ``\style`` have default values, which are used if no value is specified in the event or in any style it includes.
 
-## Option types
-### Booleans
-Boolean arguments may be either ``+`` (true) or ``-`` (false).
-### Integers
-Integers are expressed as base 10. Leading zeroes are ignored.
-### Floating Point
-Floating point values are expressed as base 10, and may use E-notation.
-
-## Positioning
-
-```
-\pos()
-\pos(x, y)
-```
-
-In the first form, this tag disables positioning. This is the default. (FIXME: Explain what this means)
-In the second form, ``x`` and ``y`` are floating-point numbers representing the line's position on-screen.
-
-## Italics
-
-```
-\i(mode)
-```
-
-``mode`` is a boolean enabling or disabling italics. It defaults to false.
-
-## Styles
-
-```
-\style(name)
-```
-
-Apply a style previously defined with ``Style:``. This tag acts as if the content of the specified style had been included directly instead of the ``\style`` tag. 
-
-This tag can appear in styles. When used in styles, it can only reference styles that have already been defined.
-
-## Other tags
-
-TODO: this should document all tags. In particular, if you have a random idea, start by specifying the damn tag, with all its corner cases and all questions answered.
+#### [Full override tag specification](https://github.com/libass/libass/wiki/ASSv5-Override-Tags)
 
 # Matroska mapping
 
