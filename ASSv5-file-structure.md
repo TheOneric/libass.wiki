@@ -71,6 +71,7 @@ The 3rd field describes the event type:
 The 4th and last field contains the event text. The event text is displayed as it exists in the file, with the following additional processing:
 * Text between ``{`` and ``}`` is specially interpreted. Like with old ASS, all text inside of it is interpreted as comment, except that ``\`` starts override tags.
 * Outside of ``{`` and ``}``, only ``\\N`` and ``\{`` are interpreted. (TODO: really?)
+* Consecutive ``{}`` groups are treated as if they were one single ``{}`` group (e.g. ``{\bord1\shad1}My text`` is identical to ``{\bord1}{\shad1}My text``).
 
 Like with styles, there is no separate event section.
 
