@@ -93,15 +93,42 @@ __Example__:
 
 `\blur0.5`
 
+### Percent
+
+Percent values are expressed the same way as floating point numbers, but
+do not accept E-notation. They are suffixed by a `%` character. Negative
+percents are allowed.
+
+Percent tags behave similarly to the way they do in CSS: they modify the
+inherited value of the attribute and modify that, rather than setting a
+specific value. Unless specifically noted otherwise, all tags that take
+percent values as arguments exhibit this behavior. Because percentage
+modification is multiplicative, values of 0 will always be 0 no matter
+what percent they are modified by.
+
+_Nota Bene_: although override tags with percent values modify the
+previous value, two tags of the same type contained in a single override
+block _will_ override each other. _(TODO: this is somewhat counter to
+the way `\t` works, as it can modify values set earlier in the same
+override block. Should this behavior be changed to match that one?)_
+
+__Example__:
+
+`{\bord(5)}border of 5{\bord(1)\bord(40%)}border of 2`
+
+As shown in the above example, the `\bord(40%)` overrides the `\bord(1)`
+contained in the same override block because the last tag of a given
+type in a single override block is the one that is used for that tag.
+
 ### Component
 
-A subtitle event is composed of three components. The first component, 1
-is the inner text. The second component, 2, is the outline component.
-The final component, 3, is the shadow.
+A subtitle event is composed of three components. The first component,
+`f` is the fill, or inner text. The second component, `o`, is the
+outline/border component. The final component, `s`, is the shadow.
 
-1, 2, and 3 are the only values that are valid components. Any other
-value (including a blank argument) will be treated as invalid syntax
-(resulting in the tag being ignored).
+Lowercase `f`, `o`, and `s` are the only values that are valid
+components. Any other value (including a blank argument) will be treated
+as invalid syntax (resulting in the tag being ignored).
 
 ### Color
 
@@ -142,6 +169,12 @@ blocks), the last instance will be used.
 Additionally, the symbols :x: and :o: are used to denote whether or not
 a particular tag can be transformed with `\t`. :x: means a tag cannot be
 transformed, and :o: means it can.
+
+__Unless specifically noted, tags that accept integer/float/percent values will accept mixed versions of the arguments.__
+
+__Example__
+
+`{\shad(5)}Shadow of 5{\shad(2,60%)}x-shadow of 2, y-shadow of 3`
 
 ## Positional Tags
 
@@ -185,7 +218,7 @@ __Example__:
 
 `{\u(2)}This is underlined. {\u(0)}This is not.`
 
-### Strikethrough - `\s([float:h])` :x:
+### Strikethrough - `\strike([float:h])` :x:
 
 Creates a strikethrough halfway between the font baseline and cap height
 `h` pixels tall.
@@ -200,12 +233,12 @@ __Example__:
 ### Outline Size - `\bord` :o:
 
 ```
-\bord([float])
+\bord([float|percent])
 ```
 Sets a specific outline size for both x and y.
 
 ```
-\bord([float:x],[float:y])
+\bord([float|percent:x],[float|percent:y])
 ```
 Sets specific outline sizes for x and y independently. Accepts blank
 arguments.
@@ -220,12 +253,12 @@ __Example__:
 ### Shadow Offset - `\shad` :o:
 
 ```
-\shad([float])
+\shad([float|percent])
 ```
 Sets a specific shadow offset for both x and y.
 
 ```
-\shad([float:x],[float:y])
+\shad([float|percent:x],[float|percent:y])
 ```
 Sets specific shadow offsets for x and y independently. Accepts blank
 arguments.
@@ -237,6 +270,9 @@ The shadow is offset after all other rendering is done, so these values
 are unaffected by e.g. rotation. Positive x values correspond to a
 leftward offset and positive y values correspond to a downward offset.
 
+The shadow offset does not affect any other attributes of the line,
+especially its rotation origin.
+
 __Example__:
 
 `{\shad(3)}This shadow is offset by 3px horizontally and 3px vertically. {\shad(2.15,)}This shadow is offset by 2.15px horizontally and 3px vertically. {\shad(1,2)}This shadow is offset by 1px horizontally and 2px vertically.`
@@ -244,12 +280,12 @@ __Example__:
 ### Blur - `\blur` :o:
 
 ```
-\blur([float])
+\blur([float|percent])
 ```
 Sets a gaussian blur on the composited line.
 
 ```
-\blur([component],[float])
+\blur([component],[float|percent])
 ```
 
 Sets the gaussian blur of a specific component.
@@ -258,7 +294,7 @@ _(TODO: gaussian blur implementation specifics.)_
 
 __Example__:
 
-`{\shad(3)\blur(1)}Pretty blurry {\blur(3,2.5)}with an extra blurry shadow.`
+`{\shad(3)\blur(1)}Pretty blurry {\blur(s,2.5)}with an extra blurry shadow.`
 
 ### Font Name - `\fn([string])` :x:
 
@@ -268,15 +304,15 @@ __Example__:
 
 `{\fn(Arial)}I am in Arial. {\fn(ComicSans)}I am popular.`
 
-### Font Scale - `\fs` :o:
+### Scale - `\scale` :o:
 
 ```
-\fs([float])
+\scale([float|percent])
 ```
 Sets the scale of the line.
 
 ```
-\fs([float:x],[float:y])
+\scale([float|percent:x],[float|percent:y])
 ```
 Sets the x and y scale of the line independently. Accepts blank
 arguments.
@@ -288,14 +324,14 @@ necessary. This may actually be a terrible idea.)_
 ### Font Spacing - `\fsp` :o:
 
 ```
-\fsp([float])
+\fsp([float|percent])
 ```
 Sets additional horizontal spacing between characters. The value
 specifies the number of pixels to add between consecutive characters.
 May be negative.
 
 ```
-\fsp([float:h],[float:v])
+\fsp([float|percent:h],[float|percent:v])
 ```
 The first argument sets additional horizontal spacing between
 characters. The second sets additional vertical spacing between lines.
@@ -309,13 +345,13 @@ __Example__:
 ### Rotation - `\rot` :o:
 
 ```
-\rot([float])
+\rot([float|percent])
 ```
 Sets rotation around the z-axis. This is special-cased because it is the
 most common, and is not a perspective rotation.
 
 ```
-\rot([float:z],[float:y],[float:x])
+\rot([float|percent:z],[float|percent:y],[float|percent:x])
 ```
 
 Sets rotation around the `z` (orthogonal to the screen), `y` (vertical),
@@ -329,9 +365,9 @@ details.)_
 
 __Example__:
 
-`{\rot(45)}A 45 degree angle.`
+`{\rot(45)}A 45 degree angle. {\rot(50%)}A 22.5 degree angle.`
 
-### Shearing - `\shear([float:x],[float:y])` :o:
+### Shearing - `\shear([float|percent:x],[float|percent:y])` :o:
 
 Sets the shear of a the line. Shear transforms are applied before
 rotations.
@@ -373,11 +409,11 @@ desired, it can be accomplished by layering events.
 
 __Default values__: (an example)
 
-|component|color|
-|:----:|:----:|
-|1|`#FFFFFF00`|
-|2|`#00000000`|
-|3|`#00000080`|
+|component|   color   |
+|:-------:|:---------:|
+|    f    |`#FFFFFF00`|
+|    o    |`#00000000`|
+|    s    |`#00000080`|
 
 __Example__:
 
@@ -408,8 +444,8 @@ a boolean parameter specifying whether or not to reset.)_
 ### Transform Tags - `\t` :x:
 
 ```
-\t([integer:start],[integer:end],[float:accel],[effects])
-\t([integer:start],[integer:end],[effects])
+\t([integer|percent:start],[integer|percent:end],[float:accel],[effects])
+\t([integer|percent:start],[integer|percent:end],[effects])
 \t([float:accel],[effects])
 \t([effects])
 ```
@@ -417,7 +453,10 @@ Specifies a transformation from time `start` to time `end`
 (milliseconds, relative to the start time of the line.) If `end` is
 explicitly 0, it is set to the duration of the line. In the forms that
 they are omitted, `start` defaults to 0 and `end` defaults to the
-duration of the line.
+duration of the line. If `start` and `end` are supplied as percent
+values, they refer to percent of the line's length (the actual value
+used is `math.floor(line.duration*percent)`, where line.duration is in
+milliseconds).
 
 `accel` is a floating point acceleration value that must be greater than
 0. Its default value is 1 (a linear transform).
@@ -510,18 +549,21 @@ Crossfades are a common enough transition technique that it makes sense
 to have a special \fade() tag.
 
 ```
-\fade([integer:in],[integer:out])
+\fade([integer|percent:in],[integer|percent:out])
 ```
 
-Equivalent to the `\fad` tag from ASS.
+Equivalent to the `\fad` tag from ASS. As with `\t`, if an argument is
+provided as a percent, it is treated as the percentage of the line's
+duration.
 
 ```
-\fade([integer:time1],[color:alpha1],[integer:time2],[color:alpha2],[integer:time3],...)
+\fade([integer|percent:time1],[color:alpha1],[integer|percent:time2],[color:alpha2],[integer|percent:time3],...)
 ```
 
 A more flexible version of the `\fade` tag from ASS, as it can contain
-more intermediate alpha values. _(TODO: is allowing a variable number of
-arguments a bad idea?)_
+more intermediate alpha values. As with `\t`, if an argument is provided
+as a percent, it is treated as the percentage of the line's duration.
+_(TODO: is allowing a variable number of arguments a bad idea?)_
 
 _(TODO: should this really be a global tag?)
 
@@ -529,9 +571,23 @@ _(TODO: should this really be a global tag?)
 
 Same as ASS.
 
+__Default values__: (key: `(l|r|t|b)m` = `(left|right|top|bottom) margin`, `(w|h)` = `(ScriptResX|ScriptResY)`)
+
+| Alignment |     x     |     y     |
+|:---------:|:---------:|:---------:|
+|     1     |   `lm`    |  `h-bm`   |
+|     2     |`w/2+lm-rm`|  `h-bm`   |
+|     3     |  `w-rm`   |  `h-bm`   |
+|     4     |   `lm`    |`h/2+tm-bm`|
+|     5     |`w/2+lm-rm`|`h/2+tm-bm`|
+|     6     |  `w-rm`   |`h/2+tm-bm`|
+|     7     |   `lm`    |   `tm`    |
+|     8     |`w/2+lm-rm`|   `tm`    |
+|     9     |  `w-rm`   |   `tm`    |
+
 _(TODO: write real specification. Consider
 `\pos([float:x],[float:y],[float:z])`. Translation along the z axis may
-be very beneficial for perspective.)_
+be beneficial for perspective.)_
 
 ### Origin - `\org([float:x],[float:y])` :o:
 
@@ -539,8 +595,19 @@ Same as ASS.
 
 _(TODO: write real specification. Consider
 `\org([float:x],[float:y],[float:z])`. Translation along the z axis may
-be very beneficial for perspective.)_
+be beneficial for perspective.)_
 
 ### Alignment - `\a([integer])` :x:
 
 Works like the ASS `\an` tag.
+
+### Margin - `\margin` :x:
+
+```
+\margin([float])
+\margin([float:vert],[float:horiz])
+\margin([float:top],[float:horiz],[float:bottom])
+\margin([float:top],[float:left],[float:bottom],[float:right])
+```
+
+Might be stolen shamelessly from CSS
