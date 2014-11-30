@@ -34,7 +34,7 @@ ScriptResY: 720
 
 This defines the virtual script resolution, used for absolute positioning. The virtual canvas is basically expanded to the video display size. Unlike as in old ASS and VSFilter, mismatching video and script aspect does not lead to the script being stretched. Instead, the script canvas is letter-boxed. For anamorphic video, the display size is considered, and the video storage size has no influence on anything.
 
-## Style
+## Styles
 
 There can be multiple style fields:
 
@@ -47,6 +47,31 @@ The first field is the style name. It can contain any characters with code point
 The second and last field contains 0 or more style override tags (defined later). Not all tags are allowed in styles (e.g. ``\pos`` is not, because it makes no sense). The tag documentation documents for each tag whether it can appear in a style.
 
 Each style field defines a new style. Duplicate names are not allowed. If they happen anyway, later styles with the same name must be ignored, and the library may output a warning. Note that there is no explicit style section or ``Format:`` header.
+
+# Font Families
+
+Format:
+```
+Family: FamilyName,PSName,Weight,Bold,Italic
+```
+
+Example:
+```
+Family: Helvetica,Helvetica,400,-,-
+Family: Helvetica,Helvetica-Oblique,400,-,+
+Family: Helvetica,Helvetica-Light,300,-,-
+Family: Helvetica,Helvetica-LightOblique,300,-,+
+Family: Helvetica,Helvetica-Bold,700,+,-
+Family: Helvetica,Helvetica-BoldOblique,700,+,+
+```
+
+```
+{\fn(Helvetica)}Helvetica; {\b+}Helvetica-Bold {\i+}Helvetica-BoldOblique {\b(300)}Helvetica-LightOblique {\b(500)}Helvetica-Oblique (fauxed from 400 to 500)
+```
+
+If there's no Family, then `\fn` is a PostScript name. If there's no italic variant in the family for a weight (or there's no family at all), it's fauxed. If there's no weight in the family matching the requested one (or there's no family at all), it's fauxed from the next-lowest one. If {\b+} is used and there's no "bold" explicitly set in the family, it's the same as \b(700).
+
+This means it's as easy as possible to use the right variant (assuming the authoring software generates the Family lines correctly), while fauxing is still easy (but will only happen if it actually needs to).
 
 ## Events
 
