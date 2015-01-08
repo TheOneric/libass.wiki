@@ -1,0 +1,18 @@
+1. [ ] Make the release commit:
+   * [ ] Update the public version number in `configure.ac`.
+   * [ ] Update `LIBASS_VERSION` (which directly corresponds to the public version number) in `libass/ass.h`.
+   * [ ] [Update the libtool version number](http://www.gnu.org/software/libtool/manual/html_node/Updating-version-info.html) in `libass/Makefile.am`.
+     * If old programs don’t work with the new library, increment _current_ and reset _revision_ and _age_ to 0.
+     * If old programs work with the new library but new programs may not work with the old library, increment _current_ and _age_ and reset _revision_ to 0.
+     * Otherwise, just increment _revision_.
+     * Another way to see this is to imagine an ABI-centric semantic version number computed as $(_current_&nbsp;−&nbsp;_age_)&nbsp;.&nbsp;_age_&nbsp;.&nbsp;_revision_.
+   * [ ] Update the changelog in, well, `Changelog`.
+   * [ ] Update the version number, release date and change summary in `README.md`.
+2. [ ] Tag the release commit with the new public version number.
+3. [ ] Run `./autogen.sh && ./configure && make distcheck`. Make sure it reports no errors.
+4. [ ] Compare the generated <code>libass-_version_.tar.gz</code> to the previous release tarball to ensure everything is included.
+5. [ ] Extract the generated <code>libass-_version_.tar.gz</code> and create a <code>libass-_version_.tar.xz</code> from the contents.
+6. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases):
+   * Use “Release _version_” as the title.
+   * Use the text added to `Changelog` as the description.
+   * Upload the two tarballs as “binaries”.
