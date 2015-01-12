@@ -8,10 +8,10 @@ All ASSv5 files are UTF-8 text, with no BOM. All lines in ASSv5 end with U+000A 
 Unlike old ASS, text shaping works as "expected", and the VSFilter hacks wrt. override tags are not applied. Each file must start with the following line:
 
 ```
-[Script Info v5]
+[Script Info 5.0]
 ```
 
-(The version in the header line is new. Rationale: we're not compatible to old ASS anyway, and we don't want to force parsers to use the same code for old ASS and ASSv5, since the differences are too big anyway. libass doesn't even parse the ``ScriptType`` header.)
+The version number in this header is in the ``major.minor`` format. The minor version will be bumped any time a non-backwards-compatible change in the spec is made, and the major version will be bumped any time a significant file structure change is made. Implementations may support old versions. The current version is ``5.0``.
 
 After that, any line starting with ``#`` (and no whitespace before that) is treated as comment and not parsed. Unlike old ASS, we use ``#`` instead of ``;``, because ASSv5 is hip and modern.
 
