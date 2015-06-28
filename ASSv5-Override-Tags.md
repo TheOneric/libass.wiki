@@ -5,10 +5,10 @@
 - Document implementation details for specific tags (e.g. blur).
 - Add images corresponding to the various examples.
 - Document new tags.
-- - Karaoke tags (in ms, preferably cleaned up)
-- - Drawing syntax (svg pls)
-- - Gradients
-- - Clip/iclip
+  - Karaoke tags (in ms, preferably cleaned up)
+  - Drawing syntax (svg pls)
+  - Gradients
+  - Clip/iclip
 - Figure out \fs
 - Look back into styles since someone was mad about that (__ar?)
 - Explain the switch the viewport-based units somewhere (prob not this page)
