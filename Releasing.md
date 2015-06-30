@@ -11,8 +11,9 @@
 2. [ ] Tag the release commit with the new public version number.
 3. [ ] Run `./autogen.sh && ./configure && make distcheck`. Make sure it reports no errors.
 4. [ ] Compare the generated <code>libass-_version_.tar.gz</code> to the previous release tarball to ensure everything is included.
-5. [ ] Extract the generated <code>libass-_version_.tar.gz</code> and create a <code>libass-_version_.tar.xz</code> from the contents.
-6. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases):
+5. [ ] Do a compile test with the sources extracted from the tarball.
+6. [ ] Run `make dist-xz` to create <code>libass-_version_.tar.xz</code>.
+7. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases):
    * Use “Release _version_” as the title.
    * Use the text added to `Changelog` as the description.
    * Upload the two tarballs as “binaries”.
