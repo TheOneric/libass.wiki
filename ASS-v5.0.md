@@ -46,3 +46,4 @@ Planned features
 * *All* arguments may be enclosed in (parens), rather than only most.
 * Ruby character support (https://en.wikipedia.org/wiki/Ruby_characters)
 * Require UTF-8 as the only valid character encoding
+* Tags to enable and disable OpenType feature flags (ligatures, etc)
