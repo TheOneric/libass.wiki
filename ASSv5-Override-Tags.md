@@ -4,24 +4,26 @@
 
 - Document implementation details for specific tags (e.g. blur).
 - Add images corresponding to the various examples.
-- Document new tags.
-  - Karaoke tags (in ms, preferably cleaned up)
-  - Drawing syntax (svg pls)
-  - Gradients
-  - Clip/iclip
-- Figure out \fs
-- Look back into styles since someone was mad about that (__ar?)
-- Explain the switch the viewport-based units somewhere (prob not this page)
-since that is based on thousands of vertical height
+- Document remaining tags
+  - Drawing syntax (svg)
+  - Fill (gradients with multiple stops and bitmaps)
+- Figure out \scale
+- Corner pinning?
+- Ruby text
+- Clip mask type
+- Decide layering
+- Paths/keyframing/animation?
+- Adjust comments?
+- Handle parser error behavior (in both docs)
 
-## Key Differences from ASS Override Tags:
+## Key Differences from old ASS Override Tags:
 
 ### Tag Consolidation
 
 ASSv5 favors a small set of tags that can take differing sets of
-arguments. This is something ASS is very inconsistent about.
+arguments. This is something old ASS is very inconsistent about.
 
-For example, ASS has the tags `\bord`, `\xbord`, and `\ybord` for
+For example, old ASS has the tags `\bord`, `\xbord`, and `\ybord` for
 manipulating the appearance of a subtitle line's outline. The ASSv5
 equivalent has the same name but with two forms: `\bord(4)` and
 `\bord(4,3)`. The second form specifies the x and y borders separately,
@@ -42,15 +44,12 @@ necessarily limited to) `\clip`, `\iclip`, `\move`, and `\b`.
 
 ### Viewport-based Units
 
-In ASS, scripts have an absolute resolution and units are specified in pixels.
-This has been done away with for ASSv5, and instead units are relative to the
-viewport. On-screen values can be in the set of [0..1000], with 0 being the
-left or top of the screen, and 1000 being the right or bottom.
+In old ASS, scripts have an absolute resolution and units are specified in pixels.
+This has been modified for ASSv5. Now, scripts define a virtual canvas size
+which is stretched across the viewport when rendered.
 
 All tags, both positional and size-based, use these units rather than
 pixel-based ones, without exception.
-
-_(TODO: how does this work with typesetting, which is rendered at video res?)_
 
 ## Override Tag Syntax Overview
 
@@ -68,17 +67,13 @@ numeric or boolean argument may optionally have the parentheses omitted.
 Arguments that take multiple values can omit certain arguments by
 leaving 0 or more spaces (ASCII 0x20) in place of an argument. Commas
 may not be omitted. Not all override tags accept omitted arguments. Omitted
-arguments will be interpreted as the defaults specified below.
-_(TODO: is this a good decision? I'd rather see the omitted match current
-values rather than defaults, for the sake of consistency with how
-percents work.)_
+arguments will be interpreted as the currently existing value.
 
 __Examples__:
 
 `\bord(2,3)` sets the x border to 2 and the y border to 3.
 
-`\bord(3,)` sets the x border to 3 but leaves the y border as the
-default value.
+`\bord(3,)` sets the x border to 3 but leaves the y border as the default value.
 
 `\bord(,1.5)` sets the y border to 1.5 but leaves the x border as
 the default value.
@@ -140,8 +135,9 @@ outline/border component. The final component, `s`, is the shadow.
 
 Lowercase `f`, `o`, and `s` are the only values that are valid
 components. Any other value (including a blank argument) will be treated
-as invalid syntax (resulting in the tag being ignored). _(TODO: This doesn't
-align with the default arguments idea from above)_
+as invalid syntax (resulting in the tag being ignored). Please note this is
+different from most fields, where a blank argument will result in the current
+value.
 
 ### Color
 
@@ -150,7 +146,7 @@ Color values come in three flavors: `RRGGBB`, `RRGGBBAA`, and `AA`.
 All three are hexidecimal byte representation with a leading `#`. Values
 may be upper or lower case.
 
-Unlike ASS, an alpha value of `00` is completely transparent and an
+Unlike old ASS, an alpha value of `00` is completely transparent and an
 alpha value of `FF` is completely opaque.
 
 __Examples__:
@@ -375,7 +371,7 @@ Sets the scale of the line.
 Sets the x and y scale of the line independently. Accepts blank
 arguments.
 
-_(TODO: implementation details. There is no font size tag as in ASS. All
+_(TODO: implementation details. There is no font size tag as in old ASS. All
 fonts are rendered at a specific size e.g. 200, and then scaled as
 necessary. This may actually be a terrible idea. this seems like a bad idea,
 especially when coupled with the distinction between float|h and float|percent
@@ -431,7 +427,7 @@ __Example__:
 Sets the shear of a the line. Shear transforms are applied before
 rotations.
 
-Unlike ASS, changing the y shear does _not_ reset the baseline.
+Unlike old ASS, changing the y shear does _not_ reset the baseline.
 
 _(TODO: ASS shear values are normalized such that a value of 1 shears a
 line by its height (x-shear) or width (y-shear), creating a 45-degree
@@ -445,7 +441,12 @@ __Example__:
 
 `{\shear(1,)}sheared {\shear(,1)}invisible`
 
-### Color and Alpha - `\c([component,f],[color])` :o:
+### Color and Alpha - `\c` :o:
+
+```
+\c([color])
+\c([component],[color])
+```
 
 __Default values__:
 
@@ -456,6 +457,8 @@ __Default values__:
 |    s    |`#00000080`|
 
 Sets the color/alpha of the specified component to given color/alpha.
+If no component is specified, the change is applied to all of them
+after compositing.
 
 Recall that the `color` type can specify just color, color+alpha, or
 just alpha. In the case that the value provided specifies only color or
@@ -581,11 +584,25 @@ evaluates to `effects`.
 
 ## Global Tags
 
-_(TODO: talk about global tags that can be transformed.)_
-
 ### Position - `\pos([float:x],[float:y])` :o:
 
-__Default values__: (key: `(l|r|t|b)m` = `(left|right|top|bottom) margin`, `(w|h)` = `(ScriptResX|ScriptResY)`)
+Same as old ASS.
+
+_(TODO: write real specification. Right-hand coordinate system pls)_
+
+### Origin - `\org([float:x],[float:y])` :o:
+
+__Default Values:__
+Specified by the position.
+
+Same as old ASS.
+
+_(TODO: write real specification)_
+
+### Alignment - `\a([integer,2])` :x:
+
+__Default values__: (key: `(l|r|t|b)m` = 
+`(left|right|top|bottom) margin`, `(w|h)` = `(ScriptResX|ScriptResY)`)
 
 | Alignment |     x     |     y     |
 |:---------:|:---------:|:---------:|
@@ -599,32 +616,22 @@ __Default values__: (key: `(l|r|t|b)m` = `(left|right|top|bottom) margin`, `(w|h
 |     8     |`w/2+lm-rm`|   `tm`    |
 |     9     |  `w-rm`   |   `tm`    |
 
-Same as ASS.
-
-_(TODO: write real specification. Right-hand coordinate system pls)_
-
-### Origin - `\org([float:x],[float:y])` :o:
-
-__Default Values:__
-Specified by the position.
-
-Same as ASS.
-
-_(TODO: write real specification)_
-
-### Alignment - `\a([integer,2])` :x:
-
-Works like the ASS `\an` tag. 
-
 ### Margin - `\margin` :x:
 
 ```
-\margin([float])
-\margin([float:vert],[float:horiz])
-\margin([float:top],[float:horiz],[float:bottom])
-\margin([float:top],[float:left],[float:bottom],[float:right])
+\margin([float|percent])
+\margin([float|percent:vert],[float|percent:horiz])
+\margin([float|percent:top],[float|percent:horiz],[float|percent:bottom])
+\margin([float|percent:top],[float|percent:left],[float|percent:bottom],[float|percent:right])
 ```
 
 __Default Values:__
 Vertical:   5%
 Horizontal: 9%
+
+First tag just affects horizontal. 
+TODO explain this, allow both percent & canvas units
+
+### Layer `\lay([integer,0])
+
+TODO
