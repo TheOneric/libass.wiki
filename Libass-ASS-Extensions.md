@@ -7,7 +7,7 @@
 Libass supports some libass-specific extension to ASS. Generally speaking you should be aware, that using any of them will lead to incompatibilities with other renderers and for portability reasons you should avoid extensions unless they bring a significant benefit you are unable to achieve by standard means.  
 In some cases, *VSFilter will still be able to correctly display most of your file, with only minor annoyances and you might be able to get away with using a libass extension. But you should always carefully consider if you actually *need* the extension and be aware that your script is no longer portable when using it.  
 In – hopefully rare – cases these incompatibilities can also go the other way around, when a *VSFilter-tailored script accidentally triggers a libass extension.  
-*If you want to write portable scripts, you should also take a look at other <a href="">Libass-VSFilter differences</a> (not yet written)*
+*If you want to write portable scripts, you may also want to take a look at <a href="">Libass-VSFilter differences</a> (not yet written)*
 
 **Here's the short overwiew of extensions:**
 
@@ -41,7 +41,8 @@ Eg `Did you know\{: some people can't see this text\} ?` will render like this:
    <dd>Did you know ?</dd>
 </dl>
 This also illustrates the problem with using this: If care is not taken you'll create an command block and hide some – potentially crucial – text. *(Command blocks are often abused as inline comments)*
-**TODO:** Test the following paragraph to make sure I'm not writing some nonsense here.
+
+[**TODO:** Test the following paragraph to make sure I'm not writing some nonsense here.]  
 To avoid this, provide an closing cb in form of an empty command block to *VSFilter after all escaped opening cbs, like this `\{{}Hi`.  
 As for closing cb: If you take care you don't need to escape them in either *VSFilter or libass, as without a matching opening cb they are not treated special. An unmatched closing cb will just render as an literal c `}`.
 Let's take a look at the following example:
@@ -71,9 +72,9 @@ Problems may arise the other way around, when broken fonts are being used. If th
 
 
 ## BorderStyle=4
-_**soft-break**: (¿¿probably??, not entirely sure what VSFilter does)_  
+_**[soft-break]**: (¿¿probably??, not sure what VSFilter does)_  
 
-TODO: I'm actually not entirely sure what that does to be sufficiently different from BorderStyle=3. Also I wonder if there ever was an BorderStyle=2 in SSA.
+**TODO:** I'm actually not entirely sure what that does to be sufficiently different from BorderStyle=3. Also I wonder if there ever was an BorderStyle=2 in SSA.
 
 ## Custom format lines
 _**very very [hard break]**_  
