@@ -46,13 +46,15 @@ This also illustrates the problem with using this: If care is not taken you'll c
 To avoid this, provide an closing cb in form of an empty command block to *VSFilter after all escaped opening cbs, like this `\{{}Hi`.  
 As for closing cb: If you take care you don't need to escape them in either *VSFilter or libass, as without a matching opening cb they are not treated special. An unmatched closing cb will just render as an literal c `}`.
 Let's take a look at the following example:
-```\{{}Hi} \{{}Hi!\}```
-This is still not be portable (as expected), but much less worse than before:
+```
+\{{}Hi} \{{}Hi!\}
+```
+This is still not portable (as expected), but much less worse than before:
 <dl>
  <dt>libass:</dt>
    <dd>{Hi} {Hi!}</dd>
  <dt>*VSFilter:</dt>
-   <dd>\Hi} \Hi\}</dd>
+   <dd>\Hi} \Hi!\}</dd>
 </dl>
 
 ## Kerning
