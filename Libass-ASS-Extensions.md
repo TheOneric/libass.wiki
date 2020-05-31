@@ -1,13 +1,13 @@
 # Extensions
 
 ---
-**This page still needs to be reviewed**, content subject to potentially major corrections and/or additions  
+**This page still needs to be reviewed**, content subject to corrections and/or additions  
 ---
 
-Libass supports some libass-specific extension to ASS. Generally speaking you should be aware, that using any of them will lead to incompatibilities with other renderers and for portability reasons you should avoid extensions unless they bring a significant benefit you are unable to achieve by standard means.  
+Libass supports some libass-specific extension to ASS. Generally speaking you should be aware, that using any of them will lead to incompatibilities with other renderers and for portability reasons you should carefully consider if extensions bring you a significant benefit you are unable to achieve by standard means, justifying the reduced portability.  
 In some cases, *VSFilter will still be able to correctly display most of your file, with only minor annoyances and you might be able to get away with using a libass extension. But you should always carefully consider if you actually *need* the extension and be aware that your script is no longer portable when using it.  
-In – hopefully rare – cases these incompatibilities can also go the other way around, when a *VSFilter-tailored script accidentally triggers a libass extension.  
-*If you want to write portable scripts, you may also want to take a look at <a href="">Libass-VSFilter differences</a> (not yet written)*
+In – hopefully rare – cases these incompatibilities can also go the other way around, with a *VSFilter-tailored script accidentally triggering a libass extension.  
+*If you want to write portable scripts, you might also want to take a look at <a href="">Libass-VSFilter differences</a> (not yet written)*
 
 **Here's the short overwiew of extensions:**
 
@@ -29,27 +29,29 @@ We will categorise the detriment of an extension, when script is not displayed w
 </dl>
 
 ## Literal Curly Brackets
-_generally **[soft-break]**, but **[hard-break]** possible if care is not taken:_  
+_usually **[soft-break]**, but **[hard-break]** possible if care is not taken_  
 
 In regular ASS it is simply not possible to output a literal opening curly bracket(cb) `{`, and your ability to output a closing cb `}` depends on context.
 In libass you can produce literal cbs by escaping them with backslashes.  
-Eg `Did you know\{: some people can't see this text\} ?` will render like this:
+Take a look at how the following will render in libass and *VSFilter:
+```
+Did you know\{: some people can't see this text\} ?
+```
 <dl>
  <dt>libass:</dt>
    <dd>Did you know{: Some people can't see this text} ?</dd>
  <dt>*VSFilter:</dt>
-   <dd>Did you know ?</dd>
+   <dd>Did you know\ ?</dd>
 </dl>
 This also illustrates the problem with using this: If care is not taken you'll create an command block and hide some – potentially crucial – text. *(Command blocks are often abused as inline comments)*
 
-[**TODO:** Test the following paragraph to make sure I'm not writing some nonsense here.]  
 To avoid this, provide an closing cb in form of an empty command block to *VSFilter after all escaped opening cbs, like this `\{{}Hi`.  
 As for closing cb: If you take care you don't need to escape them in either *VSFilter or libass, as without a matching opening cb they are not treated special. An unmatched closing cb will just render as an literal c `}`.
 Let's take a look at the following example:
 ```
 \{{}Hi} \{{}Hi!\}
 ```
-This is still not portable (as expected), but much less worse than before:
+This is still not portable (as expected), but much less bad than before:
 <dl>
  <dt>libass:</dt>
    <dd>{Hi} {Hi!}</dd>
@@ -58,25 +60,37 @@ This is still not portable (as expected), but much less worse than before:
 </dl>
 
 ## Kerning
-_**[soft-break]**:_  
+_**[soft-break]**_  
 
 With libass you can use the special header `Kerning: yes` in `[Script Info]` to enable text kerning.
-*VSFilter will simply ignore this and not kern your text. If your file contains pixel typesets some things may break with/without kerning.  
-In abscence of typesets this, this should probably be the safest extension to use.
+*VSFilter will simply ignore this and not kern your text. If your file contains typesets some things may break with/without kerning.  
+In absence of typesets, this should probably be the safe to use.
 
 ## Ligatures
-_**[soft-break]**:_  
+_**[soft-break]**_  
 
-Libass (Currently) supports automatic <a href="">ligatures</a>, unlike *VSFilter. Ligatures can be useful for eg handwriting-fonts or any more complex font.  **Caution:** When rendered with *VSFilter no ligatures will be displayed, this may lessen the intended effect or just look very strange. The text content will still carry across though.  
+Libass (currently) supports automatic ligatures, unlike *VSFilter. Ligatures can be useful for eg handwriting-fonts or any more complex font.  **Caution:** When rendered with *VSFilter no ligatures will be displayed, this may lessen the intended effect or just look very strange. The text content will still carry across though.  
 Problems may arise the other way around, when broken fonts are being used. If the font has invalid or nonsensical ligatures the text may display ""fine"" in VSFilter but mangled in libass. See eg <a href="https://github.com/libass/libass/issues/228">here</a> for an example.
 
 > **NOTE:** <a href="https://github.com/libass/libass/issues/136">It is being discussed</a> if this behaviour should be able to be toggled off with, or even guarded behind a `[Script Info]` header like with Kerning (requiring explicit enabling). If you are relying on this now, your script may soft-break in future libass versions should this header be opt-in instead of opt-out.
 
 
 ## BorderStyle=4
-_**[soft-break]**: (¿¿probably??, not sure what VSFilter does)_  
+_**[soft-break]**_  
 
-**TODO:** I'm actually not entirely sure what that does to be sufficiently different from BorderStyle=3. Also I wonder if there ever was an BorderStyle=2 in SSA.
+Similar to Borderstyle=3, this renders a rectangular box around the text. Unlike BoderStyle=3 the box is not created for each line separately, but one box for the event as a whole. This is especially noticeable with semi-transparent boxes.  
+**Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box using the `Shadow` property of the style.  
+
+*VSFilter will render BorderStyle=4 lines as BorderStyle=1.
+
+See those images (from #268) for illustration:
+
+**Borderstyle=4:**  
+<img src="https://cloud.githubusercontent.com/assets/1218098/23103157/a4de83b8-f6b6-11e6-817e-c56c7253669c.jpg"></img>  
+
+---
+**BorderSyle=3:**  
+<img src="https://cloud.githubusercontent.com/assets/1218098/23102970/0f61316c-f6b3-11e6-9264-c1e4d3351d44.jpg"></img>  
 
 ## Custom format lines
 _**very very [hard break]**_  
@@ -90,7 +104,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ```
-Libass allows to shuffle or shorten the format lines like this. Note that `Text` must **always** be the last column and that if the `Style` column in the Event field is missing you will always get the default ASS-Style, **not your Default style !**
+Libass allows to shuffle or shorten the format lines like this. Note that `Text` must **always** be the last column and that if the `Style` column in the Event field is missing you will always get the default ASS-Style, **not** the `Default` style of the script !
 (RFC: Is this intended or a bug ?)
 ```
 [V4+ Styles]
@@ -100,7 +114,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 [Events]
 Format: Start, End, Style, Text
 ```
-As using this libass extension renders all other Renderers unable to do *anything* with your file, the use of it is **especially discouraged**. Also you are always able to just fill in the ""unneeded"" columns and sort them in standard order without limiting your options.  
-<sup>Please don't use this.</sup>
+As using this libass extension renders all other renderers unable to do *anything* with your file, the use of it is **especially discouraged**. The benefit of shorter lines, are outweight by the detriment of complete non-portability in almost all cases.  
+<sup>Please don't use this unless you are absolutely sure no renderer other than libass will see your script.</sup>
 
-> **NOTE:** Using custom format lines will also change the default fallback value of `ScaledBorderAndShadow` to `yes` instead of the regular `no` for backwards compatibility reasons.
+> **NOTE:** Using custom format lines will also change the default value of `ScaledBorderAndShadow` to `yes` instead of `no`, if not set explicitly. This is done for backwards compatibility.
