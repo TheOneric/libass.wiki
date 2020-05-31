@@ -78,19 +78,18 @@ Problems may arise the other way around, when broken fonts are being used. If th
 ## BorderStyle=4
 _**[soft-break]**_  
 
-Similar to Borderstyle=3, this renders a rectangular box around the text. Unlike BoderStyle=3 the box is not created for each line separately, but one box for the event as a whole. This is especially noticeable with semi-transparent boxes.  
-**Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box using the `Shadow` property of the style.  
+Despite being called a "Border"Style, this actually changes the *Shadow*.
+Similar to BorderStyle=3, the shadow will be rendered as a rectangular box around the text. Unlike BoderStyle=3 the box is not created for each line separately, but just one box for the event as a whole. *(This is especially noticeable with semi-transparent boxes.)* The *border* will still be drawn as with BorderStyle=1, just with an additional box instead of a shadow.  
+As this `BorderStyle=4`-box replaces the shadow, its colour and transparency is not changed with `\3c` and `\3a`, but `\4c` and `\4a` and it is not affected by `\bord`. **Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box using `\shad`.  
 
-*VSFilter will render BorderStyle=4 lines as BorderStyle=1.
+*VSFilter will render BorderStyle=4 lines as regular BorderStyle=1.
 
-See those images (from #268) for illustration:
+See the following image for illustration. Notice how the colour of the box differs between BorderStyle=3 and BorderStyle=4 and that there is a visible overlap of boxes between the lines with Borderstyle=3.  
 
-**Borderstyle=4:**  
-<img src="https://cloud.githubusercontent.com/assets/1218098/23103157/a4de83b8-f6b6-11e6-817e-c56c7253669c.jpg"></img>  
+<p align="center">[[https://github.com/TheOneric/libass/blob/libass_wiki/images/IMG/borderstyles-illustration.png]]
 
----
-**BorderSyle=3:**  
-<img src="https://cloud.githubusercontent.com/assets/1218098/23102970/0f61316c-f6b3-11e6-9264-c1e4d3351d44.jpg"></img>  
+The style used corresponds to `{\bord2.5\3c&H&28DB00\3a&H77}{\shad4\4c&H000000\4a&H99}` with only the `BorderStyle` field changing between the images..
+ </p>
 
 ## Custom format lines
 _**very very [hard break]**_  
