@@ -79,14 +79,16 @@ Problems may arise the other way around, when broken fonts are being used. If th
 _**[soft-break]**_  
 
 Despite being called a "Border"Style, this actually changes the *Shadow*.
-Similar to BorderStyle=3, the shadow will be rendered as a rectangular box around the text. Unlike BoderStyle=3 the box is not created for each line separately, but just one box for the event as a whole. *(This is especially noticeable with semi-transparent boxes.)* The *border* will still be drawn as with BorderStyle=1, just with an additional box instead of a shadow.  
-As this `BorderStyle=4`-box replaces the shadow, its colour and transparency is not changed with `\3c` and `\3a`, but `\4c` and `\4a` and it is not affected by `\bord`. **Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box using `\shad`.  
+Similar to BorderStyle=3, the shadow will be rendered as a rectangular box around the text. Unlike BoderStyle=3 the box is not created for each line separately, but just one box for the event as a whole. *(This is especially noticeable with semi-transparent boxes.)* The *border* will still be drawn as with BorderStyle=1, just with an additional background box instead of a shadow. This background box will cover the whole event text, including borders.  
+As this `BorderStyle=4`-box replaces the shadow, its colour and transparency is not changed with `\3c` and `\3a`, but `\4c` and `\4a`. **Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box's padding using `\shad`.  
 
 *VSFilter will render BorderStyle=4 lines as regular BorderStyle=1.
 
 See the following image for illustration. Notice how the colour of the box differs between BorderStyle=3 and BorderStyle=4 and that there is a visible overlap of boxes between the lines with Borderstyle=3.  
 
-<p align="center">[[https://github.com/TheOneric/libass/blob/libass_wiki/images/IMG/borderstyles-illustration.png]]
+[//]: # (Previous version: https://github.com/TheOneric/libass/blob/libass_wiki/images/IMG/borderstyles-illustration_0.14.png)
+
+<p align="center">[[https://raw.githubusercontent.com/TheOneric/libass/libass_wiki/images/IMG/borderstyles-illustration_after-0.14.png]]
 
 The style used corresponds to `{\bord2.5\3c&H&28DB00\3a&H77}{\shad4\4c&H000000\4a&H99}` with only the `BorderStyle` field changing between the images..
  </p>
