@@ -15,8 +15,9 @@ In – hopefully rare – cases these incompatibilities can also go the other wa
 1. [Literal Curly Brackets](#literal-curly-brackets)
 2. [Kerning](#kerning)
 3. [Ligatures](#ligatures)
-4. [BorderStyle=4](#borderstyle4)
-5. [Custom Format Lines](#custom-format-lines)
+4. [Language](#language)
+5. [BorderStyle=4](#borderstyle4)
+6. [Custom Format Lines](#custom-format-lines)
 
 ---
 
@@ -74,6 +75,14 @@ Problems may arise the other way around, when broken fonts are being used. If th
 
 > **NOTE:** <a href="https://github.com/libass/libass/issues/136">It is being discussed</a> if this behaviour should be able to be toggled off with, or even guarded behind a `[Script Info]` header like with Kerning (requiring explicit enabling). If you are relying on this now, your script may soft-break in future libass versions should this header be opt-in instead of opt-out.
 
+
+## Language
+_**[soft-break]**_
+
+By adding a `Language: ` header to `[Script Info]` you can enable some langage specific character variants. Currently only ISO 639-1 two letter codes are accepted.  
+VSFilter will ignore this.
+
+> [In the future](https://github.com/libass/libass/issues/404) libass may enable support for the full range of IETF BCP 47 codes as supported by Harfbuzz. However, it is still advisable to use ISO 639-1 codes instead of the three letter variants whenever possible as libraries involved in possible future uses of the Language tag are more likely to understand ISO 639-1 then more complex language tags.
 
 ## BorderStyle=4
 _**[soft-break]**_  
