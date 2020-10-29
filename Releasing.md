@@ -1,4 +1,6 @@
-1. [ ] Make the release commit locally:
+1. [ ] Wait for OSS-Fuzz and Coverity Scan to check the latest `master`.
+   * If the Coverity Scan daily quota is exceeded, wait until it resets and push to `coverity_scan`.
+2. [ ] Make the release commit locally:
    * [ ] Update the public version number in `configure.ac`.
    * [ ] Update `LIBASS_VERSION` (which directly corresponds to the public version number) in `libass/ass.h`.
    * [ ] [Update the libtool version number](http://www.gnu.org/software/libtool/manual/html_node/Updating-version-info.html) in `libass/Makefile.am`.
@@ -8,13 +10,13 @@
      * Another way to see this is to imagine an ABI-centric semantic version number computed as $(_current_&nbsp;−&nbsp;_age_)&nbsp;.&nbsp;_age_&nbsp;.&nbsp;_revision_.
    * [ ] Update the changelog in, well, `Changelog`.
    * [ ] Update the version number, release date and change summary in `README.md`.
-2. [ ] Run `./autogen.sh && ./configure && make distcheck`. Make sure it reports no errors.
-3. [ ] Compare the generated <code>libass-_version_.tar.gz</code> to the previous release tarball to ensure everything is included.
-4. [ ] Do a compile test with the sources extracted from the tarball.
-5. [ ] Run `make dist-xz` to create <code>libass-_version_.tar.xz</code>.
-6. [ ] Tag the release commit with the new public version number.
-7. [ ] Push the release commit and the tag to GitHub.
-8. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases):
+3. [ ] Run `./autogen.sh && ./configure && make distcheck`. Make sure it reports no errors.
+4. [ ] Compare the generated <code>libass-_version_.tar.gz</code> to the previous release tarball to ensure everything is included.
+5. [ ] Do a compile test with the sources extracted from the tarball.
+6. [ ] Run `make dist-xz` to create <code>libass-_version_.tar.xz</code>.
+7. [ ] Tag the release commit with the new public version number.
+8. [ ] Push the release commit and the tag to GitHub.
+9. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases):
    * Use “Release _version_” as the title.
    * Use the text added to `Changelog` as the description.
    * Upload the two tarballs as “binaries”.
