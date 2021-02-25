@@ -1,4 +1,4 @@
-ASS v5.0 is a concept currently in the planning phase within the libass dev team. It would be triggered by a version header, and would change parsing to allow new tags to be used, and old VSFilter-emulation quirks to be skipped. The current draft of the specification is available [on this wiki](https://github.com/libass/libass/wiki/ASSv5-Specification).
+ASS v5.0 is a concept currently in the planning phase within the libass dev team. It is expected to be triggered by a version header, and would change parsing to allow new tags to be used, and old VSFilter-emulation quirks to be skipped. The current draft of the specification is available [on this wiki](https://github.com/libass/libass/wiki/ASSv5-Specification).
 
 Planned features
 ================
