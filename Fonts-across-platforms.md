@@ -1,0 +1,59 @@
+This page records observations on the behaviour of various external font APIs.
+
+# Terminology: OpenType font names
+
+* “GDI family name” = name ID 1.
+* “Typographic family name” = name ID 16.
+* “WSS family name” = name ID 21.
+
+# Windows
+
+Verified on Windows 7. Some points also verified on Windows 10.
+
+## `CreateFontIndirect` + `SelectObject` + GDI rendering (VSFilter)
+
+* Ignores Macintosh- and Unicode-platform names (at least if Microsoft-platform names exist).
+* Finds a TrueType/OpenType font if any of its GDI family names (ID 1) equals the sought name.
+* Finds a TrueType font if its full name (ID 4) in a language matching the current system locale equals the sought name.
+* Ignores full names in other languages, including (if appropriate) English.
+* Finds a CFF-outline OpenType font if its PostScript name equals the sought name.
+* Finds fonts in TrueType Collection files.
+* Finds a variable font’s predefined variant by name + variant name. (More research needed.)
+* Untested: should find Type 1 fonts.
+
+## `EnumFontFamiliesEx` (Aegisub)
+
+* Ignores full names and PostScript names. Finds only by GDI family name (ID 1).
+
+## `IDWriteGdiInterop::CreateFontFromLOGFONT`
+
+* Ignores full names and PostScript names. Finds only by GDI family name (ID 1).
+
+## `IDWriteFontFamily`
+
+* Groups fonts by their WWS family name, which is synthesized for fonts that lack them. (More research needed on the synthesis algorithm.)
+* Untested: fonts with explicit WWS family names.
+
+# macOS
+
+## `CTFont`
+
+* Reads Unicode-, Macintosh- and Microsoft-platform names but prefers Macintosh-platform names.
+* Makes no distinction between the various kinds of family name. Generally, fonts have the same Macintosh-platform family name (ID 1) as their Microsoft-platform typographic family (ID 16) if it is present.
+* Exposes only a single English and a single localized name (based on the user’s language preferences) of each kind.
+* More research needed: what exactly is the “display name”? Is it related to TrueType name ID 18?
+* More research needed: which family names are read/preferred in fonts with Microsoft-platform names only?
+
+## `CTFontCollectionCreateMatchingFontDescriptors`
+
+* Matches a name if the font’s English name equals the sought name.
+* For at least some fonts, matches a name if the font’s main-language localized name (regardless of the user’s preferences) equals the sought name. Unclear how it determines the main language.
+
+## `CTFontCreateForString`
+
+* Alters preferred fallback fonts based on the user’s language preferences.
+
+# Fontconfig
+
+* Reads all platforms’ names and makes no distinction between the platforms.
+* Makes no distinction between the various kinds of family name.
