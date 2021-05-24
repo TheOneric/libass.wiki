@@ -8,7 +8,7 @@ This page records observations on the behaviour of various external font APIs.
 
 # Windows
 
-Verified on Windows 7. Some points also verified on Windows 10.
+Verified on Windows 7 and/or on Windows 10.
 
 ## `CreateFontIndirect` + `SelectObject` + GDI rendering (VSFilter)
 
