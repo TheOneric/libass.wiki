@@ -47,6 +47,7 @@ Verified on Windows 7. Some points also verified on Windows 10.
 ## `CTFontCollectionCreateMatchingFontDescriptors`
 
 * Matches a name if the font’s English name equals the sought name.
+* Matches Microsoft-platform names even if `CTFont` does not expose them.
 * For at least some fonts, matches a name if the font’s main-language localized name (regardless of the user’s preferences) equals the sought name. Unclear how it determines the main language.
 
 ## `CTFontCreateForString`
