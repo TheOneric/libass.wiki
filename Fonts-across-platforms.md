@@ -39,9 +39,13 @@ Mostly verified on Windows 7 and/or on Windows 10. Behaviour related to font m
 ## `IDWriteFontFamily`
 
 * Groups fonts by their WWS family name, which is synthesized for fonts that lack them. More research needed on the synthesis algorithm:
-    * Arial Narrow subfamily and Arial Black are grouped with Arial.
+
+    * Arial Narrow variants and Arial Black are grouped with Arial.
     * Hiragino Sans W3 and W7 are grouped together, although Windows 7’s font explorer shows them separately.
     * Minion Pro Caption is kept separate from Minion Pro.
+
+  In each of these cases, the fonts’ GDI family names (ID 1) differ while their typographic family names (ID 16) are the same.
+
 * Untested: fonts with explicit WWS family names.
 
 # macOS
