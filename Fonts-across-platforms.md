@@ -8,7 +8,7 @@ This page records observations on the behaviour of various external font APIs.
 
 # Windows
 
-Verified on Windows 7 and/or on Windows 10.
+Mostly verified on Windows 7 and/or on Windows 10. Behaviour related to font manager/dynamic fonts is hearsay.
 
 ## `CreateFontIndirect` + `SelectObject` + GDI rendering (VSFilter)
 
@@ -19,15 +19,22 @@ Verified on Windows 7 and/or on Windows 10.
 * Finds a CFF-outline OpenType font if its PostScript name equals the sought name.
 * Finds fonts in TrueType Collection files.
 * Finds a variable font’s predefined variant by name + variant name. (More research needed.)
+* Finds fonts activated on demand by various font managers.
 * Untested: should find Type 1 fonts.
 
 ## `EnumFontFamiliesEx` (Aegisub)
 
 * Ignores full names and PostScript names. Finds only by GDI family name (ID 1).
+* Finds fonts activated on demand by various font managers.
 
 ## `IDWriteGdiInterop::CreateFontFromLOGFONT`
 
 * Ignores full names and PostScript names. Finds only by GDI family name (ID 1).
+* Finds fonts activated on demand by font managers, but only if their paths use backslashes.
+
+## `IDWriteFactory::GetSystemFontCollection`
+
+* Does not expose fonts activated on demand by font managers or added via `AddFontResource` by MKV demuxers.
 
 ## `IDWriteFontFamily`
 
