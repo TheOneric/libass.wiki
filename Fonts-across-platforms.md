@@ -8,14 +8,19 @@ This page records observations on the behaviour of various external font APIs.
 
 # Windows
 
-Mostly verified on Windows 7 and/or on Windows 10. Behaviour related to font manager/dynamic fonts is hearsay.
+Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dynamic fonts is hearsay.
 
 ## `CreateFontIndirect` + `SelectObject` + GDI rendering (VSFilter)
 
-* Ignores Macintosh- and Unicode-platform names (at least if Microsoft-platform names exist).
-* Finds a TrueType/OpenType font if any of its GDI family names (ID 1) equals the sought name.
-* Finds a TrueType font if its full name (ID 4) in a language matching the current system locale equals the sought name.
-* Ignores full names in other languages, including (if appropriate) English.
+* For TrueType fonts, uses names with the same platform and encoding as the first valid Microsoft-platform cmap (if any) or Macintosh-platform cmap (otherwise). (Never uses Unicode-platform names.)
+* Finds a TrueType font if either its GDI family name (ID 1) or its full name (ID 4) in a language best matching the current system locale equals the sought name:
+    1. Uses the first name with an exact locale match if it exists.
+    2. Otherwise, uses the first name with the same major language, except for Chinese the first name that is either same-Traditional/Simplified Chinese or English.
+    3. Otherwise, uses the first English name, except for Chinese the first name that is either English or another variant of Chinese.
+    4. Otherwise, uses the first name.
+* Finds a TrueType font if its _second_ GDI family name (ID 1) in any language (or the first if the second name is the main name per above) equals the sought name.
+* Ignores all other names for TrueType fonts. In particular, does not always find a TrueType font by English name.
+* Finds a CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do cmaps matter?)
 * Finds a CFF-outline OpenType font if its PostScript name equals the sought name.
 * Finds fonts in TrueType Collection files.
 * Finds a variable font’s predefined variant by name + variant name. (More research needed.)
