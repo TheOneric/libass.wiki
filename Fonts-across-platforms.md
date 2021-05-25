@@ -29,12 +29,13 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 
 ## `EnumFontFamiliesEx` (Aegisub)
 
-* Ignores full names and PostScript names. Finds only by GDI family name (ID 1).
+* Ignores full names and PostScript names. Finds only by the single main GDI family name (ID 1).
 * Finds fonts activated on demand by various font managers.
 
 ## `IDWriteGdiInterop::CreateFontFromLOGFONT`
 
-* Ignores full names and PostScript names. Finds only by GDI family name (ID 1).
+* Finds a TrueType or CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do cmaps matter?)
+* Ignores full names and PostScript names.
 * Finds fonts activated on demand by font managers, but only if their paths use backslashes.
 
 ## `IDWriteFactory::GetSystemFontCollection`
