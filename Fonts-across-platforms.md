@@ -22,10 +22,10 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 * Ignores all other names for TrueType fonts. In particular, does not always find a TrueType font by English name.
 * Finds a CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do cmaps matter?)
 * Finds a CFF-outline OpenType font if its PostScript name equals the sought name.
+* Finds Type 1 fonts by family name and by PostScript name.
 * Finds fonts in TrueType Collection files.
 * Finds a variable font’s predefined variant by name + variant name. (More research needed.)
 * Finds fonts activated on demand by various font managers.
-* Untested: should find Type 1 fonts.
 
 ## `EnumFontFamiliesEx` (Aegisub)
 
