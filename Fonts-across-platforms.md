@@ -22,24 +22,28 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 * Ignores all other names for TrueType fonts. In particular, does not always find a TrueType font by English name.
 * Finds a CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do cmaps matter?)
 * Finds a CFF-outline OpenType font if its PostScript name equals the sought name.
-* Finds Type 1 fonts by family name and by PostScript name.
+* Finds a Type 1 font if its Windows name, as defined in the PFM file, equals the sought name. (More research needed on encoding. It seems to be the user’s current ANSI encoding, and merely setting [`dfCharSet`](https://www.adobe.com/content/dam/acom/en/devnet/font/pdfs/5178.PFM.pdf) does not seem to override it.)
+* Finds a Type 1 font if its PostScript name, as defined in the PFM file and in the PFB file’s FontName field (which must match for the font to be installed), equals the sought name.
 * Finds fonts in TrueType Collection files.
 * Finds a variable font’s predefined variant by name + variant name. (More research needed.)
 * Finds fonts activated on demand by various font managers.
 
 ## `EnumFontFamiliesEx` (Aegisub)
 
-* Ignores full names and PostScript names. Finds only by the single main GDI family name (ID 1).
+* Finds a font if its single main GDI family name (including PFM Windows name for Type 1 fonts) equals the sought name.
+* Ignores other family names, full names and PostScript names.
 * Finds fonts activated on demand by various font managers.
 
 ## `IDWriteGdiInterop::CreateFontFromLOGFONT`
 
 * Finds a TrueType or CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do cmaps matter?)
 * Ignores full names and PostScript names.
+* Does not find Type 1 fonts.
 * Finds fonts activated on demand by font managers, but only if their paths use backslashes.
 
 ## `IDWriteFactory::GetSystemFontCollection`
 
+* Untested: does not expose Type 1 fonts.
 * Does not expose fonts activated on demand by font managers or added via `AddFontResource` by MKV demuxers.
 
 ## `IDWriteFontFamily`
