@@ -1,10 +1,37 @@
 This page records observations on the behaviour of various external font APIs.
 
-# Terminology: OpenType font names
+# Names in fonts
 
-* “GDI family name” = name ID 1.
-* “Typographic family name” = name ID 16.
-* “WSS family name” = name ID 21.
+Font family names:
+
+* Plain “family name” = TrueType/OpenType name ID 1.
+* “Typographic family name” = TrueType/OpenType name ID 16.
+* “WSS family name” = TrueType/OpenType name ID 21.
+
+Individual font names:
+
+* “Unique name” = TrueType/OpenType name ID 3. Meant to uniquely identify this particular version of this particular font file, e. g. to facilitate caching of generated glyph bitmaps. Not normally used for font lookup. Usually contains the font’s actual name, version number and possibly date or vendor name. However, Microsoft’s fonts merely contain a verbose font name with vendor name, without any versioning information.
+* “Full name” = TrueType/OpenType name ID 4.
+* “PostScript name” = TrueType/OpenType name ID 6. Known simply as “font name” in PostScript/Type 1 fonts.
+
+Usually, family names differ only in Microsoft-platform names. This document will refer to Microsoft-platform plain family names as GDI family names, because they are the only kind of family names exposed or used by GDI.
+
+**By convention,** fonts are given GDI family names such that a single “family” contains only up to four fonts, one for each bold/italic combination:
+
+* Regular
+* Bold
+* Italic
+* Bold Italic
+
+This allows the four fonts to be linked, powering “bold” and “italic” buttons in text editors.
+
+This may or may not have been required on older Microsoft systems and in older third-party software, but both GDI and DirectWrite are actually **able to handle many-font families** that do not follow this convention, if such font families should exist.
+
+The WWS family name is an extension of this notion to arbitrary weight/width/slant variations: fonts that share a WWS family name must share a specific visual design and differ only in weight, width (condensed, expanded etc.) and slant, but the number of gradations is unlimited.
+
+The typographical family name denotes the potentially-wider family of fonts with a common overarching design and name but possibly additional stylistic variations.
+
+Non-Microsoft-platform names usually include only the plain family name (ID 1) and set it equal to the Microsoft-platform typographical family name.
 
 # Windows
 
@@ -63,7 +90,8 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 ## `CTFont`
 
 * Reads Unicode-, Macintosh- and Microsoft-platform names but prefers Macintosh-platform names.
-* Makes no distinction between the various kinds of family name. Generally, fonts have the same Macintosh-platform family name (ID 1) as their Microsoft-platform typographic family (ID 16) if it is present.
+* Makes no distinction between plain and typographic family names. (Prefers typographic family names for display.) Generally, fonts have the same Macintosh-platform family name (ID 1) as their Microsoft-platform typographic family (ID 16) if it is present.
+* Ignores WWS family names (at least on macOS 10.13).
 * Exposes only a single English and a single localized name (based on the user’s language preferences) of each kind.
 * More research needed: what exactly is the “display name”? Is it related to TrueType name ID 18?
 * More research needed: which family names are read/preferred in fonts with Microsoft-platform names only?
