@@ -2,19 +2,19 @@ This page records observations on the behaviour of various external font APIs.
 
 # Names in fonts
 
-Font family names:
+Font family names (see below for meanings):
 
-* Plain “family name” = TrueType/OpenType name ID 1.
-* “Typographic family name” = TrueType/OpenType name ID 16.
-* “WSS family name” = TrueType/OpenType name ID 21.
+* Plain “family name” = TrueType/OpenType name ID 1. Paired with “subfamily name”, ID 2.
+* “Typographic family name” = TrueType/OpenType name ID 16. Paired with “typographic subfamily name”, ID 17. If absent, assumed equal to plain (sub)family/ name.
+* “WWS family name” = TrueType/OpenType name ID 21. Paired with “WWS subfamily name”, ID 22. If absent, synthesized from typographic (sub)family name. “WWS” refers to “weight/width/slope”, but when not abbreviating, Microsoft actually uses the terms “weight”, “stretch”, “style” and “weight/stretch/style family” for the same.
 
 Individual font names:
 
 * “Unique name” = TrueType/OpenType name ID 3. Meant to uniquely identify this particular version of this particular font file, e. g. to facilitate caching of generated glyph bitmaps. Not normally used for font lookup. Usually contains the font’s actual name, version number and possibly date or vendor name. However, Microsoft’s fonts merely contain a verbose font name with vendor name, without any versioning information.
-* “Full name” = TrueType/OpenType name ID 4.
-* “PostScript name” = TrueType/OpenType name ID 6. Known simply as “font name” in PostScript/Type 1 fonts.
+* “Full name” = TrueType/OpenType name ID 4. This should uniquely identify this particular font face. Usually, this is equal to “Family Subfamily” for each of the three kinds of (sub)family name, but redundant subfamily names can be omitted, some words can be reordered due to the different family name splits, and some names can be abbreviated.
+* “PostScript name” = TrueType/OpenType name ID 6. Known simply as “font name” in PostScript/Type 1 fonts. This should uniquely identify this particular font face and follow PostScript language rules and conventions; in particular, this name should contain no spaces. Usually, this name consists of CamelCase Latin letters and hyphens separating family from subfamily, matching either the English full name or an abbreviation of it. If the font contains PostScript names marked for multiple platforms, encodings or languages, they should all be identical.
 
-Usually, family names differ only in Microsoft-platform names. This document will refer to Microsoft-platform plain family names as GDI family names, because they are the only kind of family names exposed or used by GDI.
+Usually, the three kinds of family names differ only in Microsoft-platform names. This document will refer to Microsoft-platform plain family names as GDI family names, because they are the only kind of family names exposed or used by GDI.
 
 **By convention,** fonts are given GDI family names such that a single “family” contains only up to four fonts, one for each bold/italic combination:
 
@@ -27,7 +27,7 @@ This allows the four fonts to be linked, powering “bold” and “italic” bu
 
 This may or may not have been required on older Microsoft systems and in older third-party software, but both GDI and DirectWrite are actually **able to handle many-font families** that do not follow this convention, if such font families should exist.
 
-The WWS family name is an extension of this notion to arbitrary weight/width/slant variations: fonts that share a WWS family name must share a specific visual design and differ only in weight, width (condensed, expanded etc.) and slant, but the number of gradations is unlimited.
+The WWS family name is an extension of this notion to arbitrary weight/stretch/style variations: fonts that share a WWS family name must share a specific visual design and differ only in weight, width/stretch (condensed, expanded etc.) and style (three options: upright, italic or oblique), but with any number of gradations.
 
 The typographical family name denotes the potentially-wider family of fonts with a common overarching design and name but possibly additional stylistic variations.
 
@@ -75,15 +75,7 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 
 ## `IDWriteFontFamily`
 
-* Groups fonts by their WWS family name, which is synthesized for fonts that lack them. More research needed on the synthesis algorithm:
-
-    * Arial Narrow variants and Arial Black are grouped with Arial.
-    * Hiragino Sans W3 and W7 are grouped together, although Windows 7’s font explorer shows them separately.
-    * Minion Pro Caption is kept separate from Minion Pro.
-
-  In each of these cases, the fonts’ GDI family names (ID 1) differ while their typographic family names (ID 16) are the same.
-
-* Untested: fonts with explicit WWS family names.
+* Groups fonts by their WWS family name, which is synthesized for fonts that lack them, apparently in the same way [that Windows Presentation Foundation does it](https://msdnshared.blob.core.windows.net/media/MSDNBlogsFS/prod.evol.blogs.msdn.com/CommunityServer.Components.PostAttachments/00/02/24/90/36/WPF%20Font%20Selection%20Model.pdf). ([Wayback Machine](https://web.archive.org/web/20210121111618/https://msdnshared.blob.core.windows.net/media/MSDNBlogsFS/prod.evol.blogs.msdn.com/CommunityServer.Components.PostAttachments/00/02/24/90/36/WPF%20Font%20Selection%20Model.pdf))
 
 # macOS
 
