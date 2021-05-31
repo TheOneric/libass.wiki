@@ -29,15 +29,15 @@ This may or may not have been required on older Microsoft systems and in older t
 
 The WWS family name is an extension of this notion to arbitrary weight/stretch/style variations: fonts that share a WWS family name must share a specific visual design and differ only in weight, width/stretch (condensed, expanded etc.) and style (three options: upright, italic or oblique), but with any number of gradations.
 
-The typographical family name denotes the potentially-wider family of fonts with a common overarching design and name but possibly additional stylistic variations.
+The typographic family name denotes the potentially-wider family of fonts with a common overarching design and name but possibly additional stylistic variations.
 
-Non-Microsoft-platform names usually include only the plain family name (ID 1) and set it equal to the Microsoft-platform typographical family name.
+Non-Microsoft-platform names usually include only the plain family name (ID 1) and set it equal to the Microsoft-platform typographic family name.
 
 # Windows
 
 Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dynamic fonts is hearsay.
 
-## `CreateFontIndirect` + `SelectObject` + GDI rendering (VSFilter)
+## `CreateFontIndirect`+`SelectObject` (VSFilter)
 
 * For TrueType fonts, uses names with the same platform and encoding as the first valid Microsoft-platform cmap (if any) or MacRoman cmap (otherwise). Never uses Unicode-platform names.
 * Finds a TrueType font if either its GDI family name (ID 1) or its full name (ID 4) in a language best matching the current system locale equals the sought name:
@@ -51,31 +51,33 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 * Finds a CFF-outline OpenType font if its PostScript name equals the sought name.
 * Finds a Type 1 font if its Windows name, as defined in the PFM file, equals the sought name. (More research needed on encoding. It seems to be the user’s current ANSI encoding, and merely setting [`dfCharSet`](https://www.adobe.com/content/dam/acom/en/devnet/font/pdfs/5178.PFM.pdf) does not seem to override it.)
 * Finds a Type 1 font if its PostScript name, as defined in the PFM file and in the PFB file’s FontName field (which must match for the font to be installed), equals the sought name.
-* Finds fonts in TrueType Collection files.
-* Finds a variable font’s predefined variant by name + variant name. (More research needed.)
+* Finds TrueType fonts in TrueType Collection files.
+* Untested: since Windows 10 Anniversary Update (version 1607; 10.0; Build 14393), finds CFF-outline OpenType fonts in font collection files.
+* Since Windows 10 Creators Update (version 1703; 10.0; Build 15063), finds a variable font’s predefined variant by name + variant name. (More research needed.)
 * Finds fonts activated on demand by various font managers.
 
-## `EnumFontFamiliesEx` (Aegisub)
+## `EnumFontFamiliesEx`
 
-* Finds a font if its single main GDI family name (including PFM Windows name for Type 1 fonts) equals the sought name.
-* Ignores other family names, full names and PostScript names.
-* Finds fonts activated on demand by various font managers.
+* Same font lookup as above (`CreateFontIndirect`+`SelectObject`).
+* Exposes for reading only one family name (the best localized one) and one full-or-PostScript name.
 
-## `IDWriteGdiInterop::CreateFontFromLOGFONT`
+## `IDWriteGdiInterop::CreateFontFromLOGFONT`, `IDWriteGdiInterop1::GetMatchingFontsByLOGFONT`
 
-* Finds a TrueType or CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do cmaps matter?)
-* Ignores full names and PostScript names.
+* Finds a TrueType or CFF-outline OpenType font if any of its Microsoft-platform GDI family names (ID 1) equals the sought name. (More research needed: do encodings and cmaps matter?)
+* In Windows 7, ignores full names. In Windows 10, finds a font if any of its (Microsoft-platform?) full names (ID 4) equals the sought name. (More research needed: do outline formats, platforms, encodings and cmaps matter?)
+* Ignores PostScript names.
 * Does not find Type 1 fonts.
 * Finds fonts activated on demand by font managers, but only if their paths use backslashes.
 
 ## `IDWriteFactory::GetSystemFontCollection`
 
 * Untested: does not expose Type 1 fonts.
-* Does not expose fonts activated on demand by font managers or added via `AddFontResource` by MKV demuxers.
+* Untested: since Windows 10 Anniversary Update (version 1607; 10.0; Build 14393), exposes fonts activated on demand by font managers or added via `AddFontResource` by MKV demuxers.
 
 ## `IDWriteFontFamily`
 
-* Groups fonts by their WWS family name, which is synthesized for fonts that lack them, apparently in the same way [that Windows Presentation Foundation does it](https://msdnshared.blob.core.windows.net/media/MSDNBlogsFS/prod.evol.blogs.msdn.com/CommunityServer.Components.PostAttachments/00/02/24/90/36/WPF%20Font%20Selection%20Model.pdf). ([Wayback Machine](https://web.archive.org/web/20210121111618/https://msdnshared.blob.core.windows.net/media/MSDNBlogsFS/prod.evol.blogs.msdn.com/CommunityServer.Components.PostAttachments/00/02/24/90/36/WPF%20Font%20Selection%20Model.pdf))
+* By default, groups fonts by their WWS family name, which is synthesized for fonts that lack them, apparently in the same way [that Windows Presentation Foundation does it](https://msdnshared.blob.core.windows.net/media/MSDNBlogsFS/prod.evol.blogs.msdn.com/CommunityServer.Components.PostAttachments/00/02/24/90/36/WPF%20Font%20Selection%20Model.pdf). ([Wayback Machine](https://web.archive.org/web/20210121111618/https://msdnshared.blob.core.windows.net/media/MSDNBlogsFS/prod.evol.blogs.msdn.com/CommunityServer.Components.PostAttachments/00/02/24/90/36/WPF%20Font%20Selection%20Model.pdf))
+* Since Windows 10 Fall Creators Update (version 1709; 10.0; Build 16299), supports grouping fonts by their typographic family name.
 
 # macOS
 
