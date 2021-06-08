@@ -52,14 +52,28 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 * Finds a Type 1 font if its Windows name, as defined in the PFM file, equals the sought name. (More research needed on encoding. It seems to be the user’s current ANSI encoding, and merely setting [`dfCharSet`](https://www.adobe.com/content/dam/acom/en/devnet/font/pdfs/5178.PFM.pdf) does not seem to override it.)
 * Finds a Type 1 font if its PostScript name, as defined in the PFM file and in the PFB file’s FontName field (which must match for the font to be installed), equals the sought name.
 * Finds TrueType fonts in TrueType Collection files.
+* Applies name-specific and name-and-charset-specific font substitutions listed in the registry.
 * Untested: since Windows 10 Anniversary Update (version 1607; 10.0; Build 14393), finds CFF-outline OpenType fonts in font collection files.
 * Since Windows 10 Creators Update (version 1703; 10.0; Build 15063), finds a variable font’s predefined variant by name + variant name. (More research needed.)
 * Finds fonts activated on demand by various font managers.
 
-## `EnumFontFamiliesEx`
+## `EnumFonts`, `EnumFontFamilies`, `EnumFontFamiliesEx` with name
 
-* Same font lookup as above (`CreateFontIndirect`+`SelectObject`).
+* If some fonts have the sought family name and some other fonts have the sought full-or-PostScript name, returns only the family name matches.
+* Other than that, finds any font that the above (`CreateFontIndirect`+`SelectObject`) finds.
 * Exposes for reading only one family name (the best localized one) and one full-or-PostScript name.
+* Returns both real matching fonts and substituted fonts.
+* For substituted fonts, the exposed family name is the fake name (the sought name).
+    * Except that on Windows 7 and 10, but not XP, this is true only for the first 32 fonts returned. The rest have their real names. (Bug?)
+
+### `EnumFonts`, `EnumFontFamilies` with nonnull name
+
+* `EnumFonts` only finds at most one font for each bold/italics flag combination (per `fsSelection`); but this is counted separately for real matching fonts and for substituted fonts, separately for public and private fonts, separately for global and device fonts, and in some cases separately for TrueType and non-TrueType fonts.
+* For fonts listed in some charset-specific font substitutions, returns each substitutable name-and-charset as a separate additional font (even if the sought name itself is a charset-specific substitutable font name).
+
+### `EnumFontFamiliesEx` with nonempty name
+
+* Returns each charset of each font separately (even if the sought name is a charset-specific substitutable font name).
 
 ## `IDWriteGdiInterop::CreateFontFromLOGFONT`, `IDWriteGdiInterop1::GetMatchingFontsByLOGFONT`
 
