@@ -16,7 +16,7 @@
 6. [ ] Run `make dist-xz` to create <code>libass-_version_.tar.xz</code>.
 7. [ ] Tag the release commit with the new public version number.
 8. [ ] Push the release commit and the tag to GitHub.
-9. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases):
+9. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases) (a draft can be started ahead of time):
    * Use “Release _version_” as the title.
    * Use the text added to `Changelog` as the description.
    * Upload the two tarballs as “binaries”.
