@@ -50,5 +50,5 @@ Planned features
 * It was [suggested](https://github.com/libass/libass/issues/572) to add a way to create 3D-letters. However, this would be both costly to render and a lot of additional work to add, requiring at least:
   * letter thickness, i.e. extent in z-direction (as an addition: animatable scaling of thickness)
   * letter material (this can have quite a lot of variables; we can probably ignore anisotropic materials, but since letters can be partially transparent we probably can't ignore transmission behaviour)
-  * lightning position(s) (& lightning colour?, only isotropic point lights or directed light and emitting surfaces...)
+  * lighting position(s) (& lighting colour?, only isotropic point lights or directed light and emitting surfaces...)
   * (probably better to have) its own event-type separate from regular (2D-surfaces in a 3D-space) dialogue and typesetting events.
