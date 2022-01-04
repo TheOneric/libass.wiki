@@ -17,7 +17,8 @@ In – hopefully rare – cases these incompatibilities can also go the other wa
 3. [Ligatures](#ligatures)
 4. [Language](#language)
 5. [BorderStyle=4](#borderstyle4)
-6. [Custom Format Lines](#custom-format-lines)
+6. [Encoding=-1](#encoding-1)
+7. [Custom Format Lines](#custom-format-lines)
 
 ---
 
@@ -101,6 +102,28 @@ See the following image for illustration. Notice how the colour of the box diffe
 
 The style used corresponds to `{\bord2.5\3c&H&28DB00\3a&H77}{\shad4\4c&H000000\4a&H99}` with only the `BorderStyle` field changing between the images..
  </p>
+
+## Encoding=-1
+_**[hard-break]** possible_   
+_(text doesn't go missing, but the reordering and other changes can
+  potentially make it very hard to understand and break signs)_
+
+Setting `Encoding=-1` (either in the Style or through `\fe`) enables
+auto-detection of the text's base direction; VSFilter **always** uses
+left-to-right and rejects `-1` as an invalid value.
+For right-to-left languages and mixed RTL and LTR text this will yield
+“more intuitive” results matching what most other text renderers produce.
+Setting `Encoding: -1` also enables some other VSFilter incompatibilities
+like bidi-reordering and shaping the whole line instead of each ASS-run
+individually to achieve the “more intuitive” ordering.
+
+Like with all extensions, you should **not** use it if the file might
+be played back by VSFilter or some other non-libass renderer.
+As `Encoding: -1`'s text layout gives less stability guarantees
+(to e.g. account for future changes to Unicode) you should also
+**not use this for complex typesetting** even when it's guaranteed
+to use libass; only use this for (possibly lightly styled) dialogue.
+
 
 ## Custom format lines
 _**very very [hard break]**_  
