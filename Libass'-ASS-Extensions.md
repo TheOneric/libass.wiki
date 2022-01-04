@@ -1,15 +1,11 @@
 # Extensions
 
----
-**This page still needs to be reviewed**, content subject to corrections and/or additions  
----
-
 Libass supports some libass-specific extension to ASS. Generally speaking you should be aware, that using any of them will lead to incompatibilities with other renderers and for portability reasons you should carefully consider if extensions bring you a significant benefit you are unable to achieve by standard means, justifying the reduced portability.  
 In some cases, *VSFilter will still be able to correctly display most of your file, with only minor annoyances and you might be able to get away with using a libass extension. But you should always carefully consider if you actually *need* the extension and be aware that your script is no longer portable when using it.  
 In – hopefully rare – cases these incompatibilities can also go the other way around, with a *VSFilter-tailored script accidentally triggering a libass extension.  
 *If you want to write portable scripts, you might also want to take a look at <a href="">Libass-VSFilter differences</a> (not yet written)*
 
-**Here's the short overwiew of extensions:**
+**Here's the short overview of extensions:**
 
 [//]: # (manually kept up to date, because Markdown isn't as cool as LaTeX)
 1. [Literal Curly Brackets](#literal-curly-brackets)
@@ -33,8 +29,8 @@ We will categorise the detriment of an extension, when script is not displayed w
 ## Literal Curly Brackets
 _usually **[soft-break]**, but **[hard-break]** possible if care is not taken_  
 
-In regular ASS it is simply not possible to output a literal opening curly bracket(cb) `{`, and your ability to output a closing cb `}` depends on context.
-In libass you can produce literal cbs by escaping them with backslashes.  
+In regular ASS literal opening and closing brackets `{`, `}` can only be output in specific circumstances. `{` can only be printed if after it the event's text does not have *any* closing bracket in it. `}` is only printed *if* it is not preceded by any unterminated opening curly bracket.  
+In libass only you can produce literal curly brackets independent of context by escaping them with backslashes.  
 Take a look at how the following will render in libass and *VSFilter:
 ```
 Did you know\{: some people can't see this text\} ?
@@ -47,8 +43,8 @@ Did you know\{: some people can't see this text\} ?
 </dl>
 This also illustrates the problem with using this: If care is not taken you'll create an command block and hide some – potentially crucial – text. *(Command blocks are often abused as inline comments)*
 
-To avoid this, provide an closing cb in form of an empty command block to *VSFilter after all escaped opening cbs, like this `\{{}Hi`.  
-As for closing cb: If you take care you don't need to escape them in either *VSFilter or libass, as without a matching opening cb they are not treated special. An unmatched closing cb will just render as an literal c `}`.
+To avoid this, provide a closing cb in form of an empty command block to *VSFilter after all escaped opening cbs, like this `\{{}Hi`.
+As for closing cb: If you take care you don't need to escape them in either *VSFilter or libass, as without a matching opening cb they are not treated special. An unmatched closing cb will just render as an literal c `}`.  
 Let's take a look at the following example:
 ```
 \{{}Hi} \{{}Hi!\}
@@ -65,7 +61,7 @@ This is still not portable (as expected), but much less bad than before:
 _**[soft-break]**_  
 
 With libass you can use the special header `Kerning: yes` in `[Script Info]` to enable text kerning.
-*VSFilter will simply ignore this and not kern your text. If your file contains typesets some things may break with/without kerning.  
+*VSFilter will simply ignore this and apply GDI's poorly documented heuristic of not kerning simple scripts but [sometimes kerning text involving complex scripts](https://github.com/libass/libass/issues/237#issuecomment-240568691). If your file contains typesets some things may break with/without kerning.  
 In absence of typesets, this should probably be the safe to use.
 
 ## Ligatures
