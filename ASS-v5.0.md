@@ -47,7 +47,13 @@ Planned features
 * Ruby character support (https://en.wikipedia.org/wiki/Ruby_characters)
 * Require UTF-8 as the only valid character encoding
 * Tags to enable and disable OpenType feature flags (ligatures, etc)
-* It was [suggested](https://github.com/libass/libass/issues/572) to add a way to create 3D-letters. However, this would be both costly to render and a lot of additional work to add, requiring at least:
+
+Additional Suggestions
+======================
+* Add tags for (at least) simple mathematical typesetting, i.e. superscript, subscript, fractions and matrices (only without brackets?). ([original suggestion](https://github.com/libass/libass/issues/592))
+* Allow more flexible text justification; i.e. justify independent from event placement *(currently possible only via libass API)* and option for "full justification" for which both line starts and ends are aligned. ([original suggestion](https://github.com/libass/libass/issues/602))
+* Add a way to create 3D-letters ([original suggestion](https://github.com/libass/libass/issues/572)).  
+  However, this would be both costly to render and a lot of additional work to add, requiring at least:
   * letter thickness, i.e. extent in z-direction (as an addition: animatable scaling of thickness)
   * letter material (this can have quite a lot of variables; we can probably ignore anisotropic materials, but since letters can be partially transparent we probably can't ignore transmission behaviour)
   * lighting position(s) (& lighting colour?, only isotropic point lights or directed light and emitting surfaces...)
