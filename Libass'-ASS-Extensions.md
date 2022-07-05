@@ -3,7 +3,7 @@
 Libass supports some libass-specific extension to ASS. Generally speaking you should be aware, that using any of them will lead to incompatibilities with other renderers and for portability reasons you should carefully consider if extensions bring you a significant benefit you are unable to achieve by standard means, justifying the reduced portability.  
 In some cases, *VSFilter will still be able to correctly display most of your file, with only minor annoyances and you might be able to get away with using a libass extension. But you should always carefully consider if you actually *need* the extension and be aware that your script is no longer portable when using it.  
 In – hopefully rare – cases these incompatibilities can also go the other way around, with a *VSFilter-tailored script accidentally triggering a libass extension.  
-*If you want to write portable scripts, you might also want to take a look at <a href="">Libass-VSFilter differences</a> (not yet written)*
+*If you want to write portable scripts, you might also want to take a look at <a href="https://github.com/libass/libass/wiki/Differences-between-Libass-and-VSFilters">Libass-VSFilter differences</a>.
 
 **Here's the short overview of extensions:**
 
