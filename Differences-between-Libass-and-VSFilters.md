@@ -1,5 +1,3 @@
-# VSFilters and libass Differences
-
 Though libass generally aims at compatibility with (Guliverkli2) VSFilter, there are still some differences.
 A few of them deliberate, some are result of
 <a href="https://github.com/libass/libass/wiki/Libass'-ASS-Extensions">libass' ASS extensions</a>,
