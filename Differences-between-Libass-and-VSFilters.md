@@ -132,7 +132,8 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
 - MPC-HC ISR
   - BorderStyle=3 is scaled differently in MPC-HC than in libass' and other VSFilters.
   - BorderStyle=3 and `\bord0` does not display any box in libass and other VSFilters,
-    but used to draw a minimal bounding box in MPC-HC. As of at least 1.9.23 (2022-08-26) this is no longer the case.
+    but used to draw a minimal bounding box in MPC-HC. As of 1.9.23 (2022-08-26) and
+    possibly a bit earlier already this is no longer the case.
   - It behaves different with regards to 3D-rotations, blur, and with SBAS=no
     borders and shadows if the subtitle’s `PlayRes` does not match the video resolution
   - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and xy-SubFilter.
