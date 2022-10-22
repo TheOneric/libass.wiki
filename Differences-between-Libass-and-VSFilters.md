@@ -115,14 +115,13 @@ to avoid accidental reliance on the current state.
   </dd>
 <dt>v4.00++</dt>
   <dd>
-    VSFilter supports a `4.00++` Script Version, not supported by libass,
-    see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`  
-    which splits the vertical margin into separate properties
-    for top and bottom and adds a `relativeTo` property.<br/>
+    VSFilter supports a `4.00++` Script Version, see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`.  
+    It splits vertical margin into separate properties
+    for top and bottom and adds a `relativeTo` property to Styles.
     The latter appears to be implemented inconsistent between guliverkli, 
-    guliverkli2 and xy-VSFIlter and it isn't clear what it was supposed to do.
-    Also libass parses format lines, but so far we couldn't acquire a 
-    genuine v4.00++ sampleto determine the canonical format field names.
+    guliverkli2, xy-VSFilter and MPC-HC and we assume its intended purpose was to distinguish
+    types from dialogue, allowing the latter to be placed outside the actual video area.<br/>
+    It also added `\kt` but it is available to all format versions and already implemented in libass.
   </dd>
 </dl>
 
