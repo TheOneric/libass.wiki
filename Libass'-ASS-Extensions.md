@@ -1,7 +1,6 @@
 # Extensions
 
-Libass supports some libass-specific extension to ASS. Generally speaking you should be aware, that using any of them will lead to incompatibilities with other renderers and for portability reasons you should carefully consider if extensions bring you a significant benefit you are unable to achieve by standard means, justifying the reduced portability.  
-In some cases, *VSFilter will still be able to correctly display most of your file, with only minor annoyances and you might be able to get away with using a libass extension. But you should always carefully consider if you actually *need* the extension and be aware that your script is no longer portable when using it.  
+Libass supports some libass-specific extension to ASS. Those extensions aren't all meant for use in ditributed softsubs, but e.g. on-the-fly converted subs. As such they do not have as strong stability guarantees as VSFilter-compatible ASS and may sometimes be tweaked. Of course using any of them will also lead to incompatibilities with other renderers, so before using them in distributed softsubs carefully consider if the extensions bring you a significant benefit you are unable to achieve by standard means, justifying the reduced portability.
 In – hopefully rare – cases these incompatibilities can also go the other way around, with a *VSFilter-tailored script accidentally triggering a libass extension.  
 *If you want to write portable scripts, you might also want to take a look at <a href="https://github.com/libass/libass/wiki/Differences-between-Libass-and-VSFilters">Libass-VSFilter differences</a>.
 
@@ -86,7 +85,7 @@ _**[soft-break]**_
 
 Despite being called a "Border"Style, this actually changes the *Shadow*.
 Similar to BorderStyle=3, the shadow will be rendered as a rectangular box around the text. Unlike BoderStyle=3 the box is not created for each line separately, but just one box for the event as a whole. *(This is especially noticeable with semi-transparent boxes.)* The *border* will still be drawn as with BorderStyle=1, just with an additional background box instead of a shadow. This background box will cover the whole event text, including borders.  
-As this `BorderStyle=4`-box replaces the shadow, its colour and transparency is not changed with `\3c` and `\3a`, but `\4c` and `\4a`. **Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box's padding using `\shad`.  
+As this `BorderStyle=4`-box replaces the shadow, its colour and transparency is not changed with `\3c` and `\3a`, but `\4c` and `\4a`. **Since libass 0.13.7** it is possible to adjust the size of the BorderStyle=4 box's padding using `\shad`.  **Since libass 0.15.0** the padding is calculated from glyph border instead of glyph fill (so borders can no longer overflow the background box).
 
 *VSFilter will render BorderStyle=4 lines as regular BorderStyle=1.
 
