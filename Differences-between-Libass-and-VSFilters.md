@@ -108,20 +108,20 @@ to avoid accidental reliance on the current state.
   </dd>
  <dt>Collision header</dt>
   <dd>
-    There's also the `Collision` header, that's being parsed by VSFilter
-    (see: `"$Guliverkli2"/src/subtitels/STS.cpp:1369`) but not libass.
+    There's also the <code>Collision</code> header, which is being parsed by VSFilter
+    (see: <code>"$Guliverkli2"/src/subtitels/STS.cpp:1369</code>) but not libass.
     However, it appears like even VSFilter doesn't do anything with the value 
-    after parsing (`src/subtitles/RTS.cpp:1131`).
+    after parsing (<code>src/subtitles/RTS.cpp:1131</code>).
   </dd>
-<dt>v4.00++</dt>
+ <dt>v4.00++</dt>
   <dd>
-    VSFilter supports a `4.00++` Script Version, see: `"$Guliverkli2"/src/subtitels/STS.cpp:1367`.  
+    VSFilter supports a <code>4.00++</code> Script Version, see: <code>"$Guliverkli2"/src/subtitels/STS.cpp:1367</code>.<br/>
     It splits vertical margin into separate properties
-    for top and bottom and adds a `relativeTo` property to Styles.
+    for top and bottom and adds a <code>relativeTo</code> property to Styles.
     The latter appears to be implemented inconsistent between guliverkli, 
     guliverkli2, xy-VSFilter and MPC-HC and we assume its intended purpose was to distinguish
     types from dialogue, allowing the latter to be placed outside the actual video area.<br/>
-    It also added `\kt` but it is available to all format versions and already implemented in libass.
+    It also added <code>\kt</code> but it is available to all format versions and already implemented in libass.
   </dd>
 </dl>
 
