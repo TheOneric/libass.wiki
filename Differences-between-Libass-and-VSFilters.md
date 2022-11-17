@@ -135,14 +135,14 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
     possibly a bit earlier already this is no longer the case.
   - It behaves different with regards to 3D-rotations, blur, and with SBAS=no
     borders and shadows if the subtitle’s `PlayRes` does not match the video resolution
-  - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and xy-SubFilter.
+  - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and XySubFilter.
 
 - Guliverkli and MPC-HC
   - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
      but was added in many renderers — except MPC-HC. [[ref]](https://github.com/libass/libass/issues/420#issuecomment-665310168)
 
 - xy-VSFilter
-  - Unlike xy-SubFilter, xy-VSFilter does not know the actual video colourspace 
+  - Unlike XySubFilter, xy-VSFilter does not know the actual video colourspace 
     and guesses based on resolution for `YCbCr Matrix: None`
 
 - The aforementioned differences caused by Windows version and the regional setting
@@ -151,7 +151,7 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
 - Nested Parentheses
   - Original VSFilter does not parse nested parantheses so in
     `\t(1,500,\1c(&HFFAA03)\fsc500)` the scaling is not part of the `t`-tag!
-    VSFilterMod (which only  targets hardsubs anyway) and for a few releases also xy-SubFilter did change this to parse nested parantheses.
+    VSFilterMod (which only  targets hardsubs anyway), MPC-HC and for a few releases also XySubFilter did change this to parse nested parantheses.
     However, this is causes problems with existing subs, therefore most VSFilters and libass do **not** parse nested parantheses.
     If you want to be compatible with either variant you must balance your parantheses and the first closing paranthesis must only be followed by other closing parantheses until they are balanced again.
 
