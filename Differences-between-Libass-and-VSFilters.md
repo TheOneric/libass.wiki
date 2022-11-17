@@ -106,6 +106,18 @@ to avoid accidental reliance on the current state.
     </a>
     and current<sup name="f2"><a href="#ft2">[2]</a></sup> source code)
   </dd>
+ <dt>Style Encoding and \fe</dt>
+  <dd>
+    Libass currently ignores the <code>Encoding</code> field of <code>Style</code> definitions
+    and the corresponding <code>\fe</code> override tag (except the special value <code>-1</code>,
+    which is a libass extension). In most VSFilters, any value other than <code>1</code> limits
+    font selection to fonts that claim to support (have good glyph coverage for) the corresponding
+    Windows code page, and other fonts are not used even if the <code>FontName</code> matches their
+    name. This has historically been used as a shortcut for selecting a known default font,
+    e.&nbsp;g. <code>\fe2</code> to select Wingdings or <code>Encoding=0</code> to select Arial.
+    Good scripts should instead specify the exact desired font name and set <code>Encoding</code>
+    to either <code>1</code> or a value known to be supported by the desired font.
+  </dd>
  <dt>Collision header</dt>
   <dd>
     There's also the <code>Collision</code> header, which is being parsed by VSFilter
@@ -136,6 +148,8 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
   - It behaves different with regards to 3D-rotations, blur, and with SBAS=no
     borders and shadows if the subtitle’s `PlayRes` does not match the video resolution
   - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and XySubFilter.
+  - Encoding=0 is ignored since 1.9.23 (2022-08-26), allowing any font to match (like libass but not like other VSFilters).  
+    In 1.9.23 (but not 1.9.24 or later, 2022-11-12), and in MPC-BE since 1.6.4, _all_ Encoding values are ignored.
 
 - Guliverkli and MPC-HC
   - support for fractional values for eg font sizes was not present in original VSFilter or Guliverkli2,
