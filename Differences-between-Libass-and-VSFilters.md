@@ -147,7 +147,8 @@ In case of inter-VSFilter compatibility issues libass mostly follows xy-VSFilter
     possibly a bit earlier already this is no longer the case.
   - It behaves different with regards to 3D-rotations, blur, and with SBAS=no
     borders and shadows if the subtitle’s `PlayRes` does not match the video resolution
-  - The meaning of `YCbCr Matrix: None` and no `YCbCr Matrix` header at all are swapped compared to libass and XySubFilter.
+  - An empty or no `YCbCr Matrix` header at all doesn’t use `TV.601` but the video’s colour matrix for initial conversion, breaking compatibility with e.g. old guliverkli(2) scripts. There’s still minor mangling due to imprecisions and potentially limited TV-range. Non-empty, unknown `YCbCr Matrix` values effectively use `TV.601`.  
+    `YCbCr Matrix: None` is only supported since 1.9.24 (2022-11-12) and does actually fully avoid mangling by using untouched RGB values. (see: [corresponding MPC-HC issue](https://github.com/clsid2/mpc-hc/issues/1886))
   - Encoding=0 is ignored since 1.9.23 (2022-08-26), allowing any font to match (like libass but not like other VSFilters).  
     In 1.9.23 (but not 1.9.24 or later, 2022-11-12), and in MPC-BE since 1.6.4, _all_ Encoding values are ignored.
 
