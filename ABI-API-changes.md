@@ -9,6 +9,7 @@ Tracking pending ABI/API changes which aren't worth a break on their own and a "
 
 **API wishlist in case there needs to be larger break anyway:**
 
+ - Prefix all public macros and enums with `ASS_`. Currently the image type in `ass.h` and almost everything from `ass_types.h` lacks such a prefix.
  - Use more correct types, like `size__t` instead of `int` for element counts, correct signedness,
    don't use `int`, which is only >= 16bits for `ass_library_version` which already currently requires at least 32 bits, etc
  - Return error codes or similar for all API which can possibly fail *(instead of mostly just `void` now)*
