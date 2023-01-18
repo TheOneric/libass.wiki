@@ -180,7 +180,7 @@ compatible with VSFilter and so caused many issues for sub authors.
 Since <a href="https://github.com/libass/libass/pull/441">0.16.0</a>,
 libass now emulates VSFilter behaviour by default and the old behaviour
 is retained in the libass-specific `Encoding: -1` extension.  
-If some old file using TRL or BiDI has a messed up word ordering in both VSFilters 
+If some old file using RTL or BiDI has a messed up word ordering in both VSFilters 
 and modern libass, changing the encoding to `-1` may potentially improve the 
 rendering.
 
