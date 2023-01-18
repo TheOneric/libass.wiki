@@ -184,6 +184,44 @@ If some old file using TRL or BiDI has a messed up word ordering in both VSFilte
 and modern libass, changing the encoding to `-1` may potentially improve the 
 rendering.
 
+## LayoutRes
+
+The introduction of `LayoutRes{X,Y}` headers was coordinated between active VSFilters and libass, so admittedly this doesn't quite fit on this page. But anyway, here are the times and versions when each renderer added support for this new header pair:
+
+<table>
+<tr>
+  <td><strong>renderer</strong></td>
+  <td><strong>commit</strong></td>
+  <td><strong>release</strong></td>
+</tr>
+<tr>
+  <td><strong>libass</strong></td>
+  <td><a href="https://github.com/libass/libass/commit/1a533e5d5df5dcc7b7238dddfd524d21a72fddbd">1a533e5</a> (2022-11-28)</td>
+  <td>0.17.0 (2022-11-30)</td>
+</tr>
+<tr>
+  <td><strong>Cyberbeing/xy-VSFilter</strong></td>
+  <td>
+     xy-VSFilter: <a href="https://github.com/Cyberbeing/xy-VSFilter/commit/6ee748a319fce53f2d3389b6cc5deb634e999b3c">6ee748</a> (2023-01-05);<br/>
+     XySubFilter: <a href="https://github.com/Cyberbeing/xy-VSFilter/commit/8b9d9b32ce45a7630dbf1a64989d14f89e535040">8b9d9b3</a> (2023-01-05)
+   </td>
+  <td><i>
+    (no yet, last without: xy-VSFilter 3.0.0.306<br/>
+    and XySubFilter 3.1.0.752)
+  </i></td>
+</tr>
+<tr>
+  <td><strong>pinterf/xy-VSFilter</strong></td>
+  <td><a href="https://github.com/pinterf/xy-VSFilter/commit/15390e5fb97465cb939888dd267a9eb67d06b229">15390e5</a> (2023-01-18)</td>
+  <td><i>(no yet, last without: v3.2.0.808)</i></td>
+</tr>
+<tr>
+  <td><strong>MPC-HC ISR</strong></td>
+  <td>several commits, starting with <a href="https://github.com/clsid2/mpc-hc/commit/b3b5c2649e659a4ec3e5a3d02cefe34b35499cee">b3b5c26</a> (2022-11-29)</td>
+  <td>2.0.0 (2023-01-11)</td>
+</tr>
+</table>
+
 ---
 
 <b name="ft2">2</b>: 01.06.2020 [↩](#f2)
