@@ -29,3 +29,4 @@
     * Use “Release _version_” as the title.
     * Reuse the tag object’s description, tweaked for better Markdown if necessary.
     * Upload the two tarballs and the two tarball signatures as “binaries”.
+12. [ ] Find the newest commit in [libass-tests](https://github.com/libass/libass-tests) for which the new release passes with `ART_REG_TOLERANCE=0` *(on platforms using canonical floating-point precision at least)*. Tag this commit as `compatible_<release version>` and push it.
