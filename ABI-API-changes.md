@@ -15,6 +15,8 @@ Tracking pending ABI/API changes which aren't worth a break on their own and a "
  - Return error codes or similar for all API which can possibly fail *(instead of mostly just `void` now)*
  - Remove `sizeof(ASS_Style)` and `sizeof(ASS_Event)` from ABI and API, to make manual style and event creation and access more robust and less prone to cause ABI-breakages.  
    E.g. we could mandate use of accessor functions instead of direct array access to be able to add new fields at the bottom. Or if we also want to be able to freely reorder fields and normalise set values we could provide setter and getter functions similar to fontconfig's `FcPatterGet*`.
+ - change how `ass_set_font_scale` is applied by default. Currently its default is to affect all events and there’s `ASS_OVERRIDE_BIT_SELECTIVE_FONT_SCALE` to apply it only to events looking like regular dialogue. This is unlikely to be desired and inconsistent with what we do for style overrides. Thus either fully match style overrides and only apply selectively/fully when enabled with `ASS_OVERRIDE_BIT_SELECTIVE_FONT_SCALE(_FULL)`, or apply selectively by default and provide `ASS_OVERRIDE_BIT_SELECTIVE_FONT_SCALE_FULL` to apply unconditionally.
+to apply either selectively by default, or fully match `ass_set_style_overrides`
  - make calling `set_storage_size` mandatory requiring an explicit opt-out via `0, 0` and if not called fail like for unset frame size to avoid accidental ASS incompatibilities
  - support RGB output to (ease) support(ing) colour glyphs (see [issue #381](https://github.com/libass/libass/issues/381))
    *(But how should the glyph's colour interact with colours specified by ASS? They are not supported by VSFilter)*
