@@ -52,6 +52,7 @@ Additional Suggestions
 ======================
 * Add tags for (at least) simple mathematical typesetting, i.e. superscript, subscript, fractions and matrices (only without brackets?). ([original suggestion](https://github.com/libass/libass/issues/592))
 * Allow more flexible text justification; i.e. justify independent from event placement *(currently possible only via libass API)* and option for "full justification" for which both line starts and ends are aligned. ([original suggestion](https://github.com/libass/libass/issues/602))
+* Movable clip position independent of the clip extent ([#703](https://github.com/libass/libass/issues/703))
 * Add a way to create 3D-letters ([original suggestion](https://github.com/libass/libass/issues/572)).  
   However, this would be both costly to render and a lot of additional work to add, requiring at least:
   * letter thickness, i.e. extent in z-direction (as an addition: animatable scaling of thickness)
