@@ -3,7 +3,7 @@ RFC (Request For Comments)
 Type: Standards Track (ASS v4.1)
 Title: ASS v4.1 Extension [Variants]
 Author: * Jesse Chan <jc@linux.com>
-        * Rodger Combs aka 11rcombs <rodger.combs@gmail.com>
+        * rcombs <rcombs@rcombs.me>
 Comments-Summary: None
 Comments-URI: https://github.com/libass/libass/issues/328
 Status: Draft
@@ -11,7 +11,7 @@ Start Date: 2019-02-08
 License: Public Domain (Copyright not applied)
 ```
 
-This feature allows authors to provide multiple versions of their subtitles within a single track, letting the user choose which format to use. Common uses include dis/enabling honorifics, localized names, puns, and in-universe terms, and TL notes. This feature also allows authors to use alternative styles (StyleVariant) or do whole file text replacements (Replacements) or whole event replacement (DialogueVariant) for different variants.
+This feature allows authors to provide multiple versions of their subtitles within a single track, letting the user choose which format to use. Common uses include dis/enabling honorifics, localized names, puns, and in-universe terms, and TL notes. This feature also allows authors to use alternative styles (StyleVariant), do whole file text replacements (Replacements) or whole event replacements (DialogueVariant) for different variants.
 
 This feature may be enabled in a limited fashion in a backward compatible way by inserting:
 ```
@@ -31,7 +31,7 @@ ASS parsers usually ignore unknown tags so it is backward compatible as long as 
 - TL notes (`nt`)
 - Light typesetting (`lt`)
 
-Using these types is not required, but it allows users to more easily set presets in their player configuration, and the standard is expected to expand over time.
+Using these types is not required, but it allows users to more easily set presets in their player configuration and the standard is expected to expand over time.
 # Headers
 Format:
 ```
@@ -84,7 +84,7 @@ Style: ..., FontDefault<hr=Font2><lo=Font2>, ...
 ```
 Only one element variant SHALL be selected.
 
-Later one SHALL have higher precedence.
+On multiple matches, later ones SHALL have higher precedence.
 
 For example above, lo prevails when both hr and lo is selected. 
 
@@ -92,11 +92,11 @@ For example above, lo prevails when both hr and lo is selected.
 Each variant SHALL only have EITHER whole event OR <...>-only replacements for an event.
 
 ## Whole event replacement:
-MUST right after event to be replaced
+MUST immediately follow the event to be replaced
 ```
 DialogueVariant: Variant, Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ```
-Parser should discard default event if Variant specified is selected.
+Parser should discard the default event if the specified Variant is selected.
 
 ## <Text, Style, ...> only:
 MUST be inserted right after event to be changed
@@ -122,12 +122,12 @@ NOT backward compatible
 ```
 Only one element variant SHALL be selected when "=" is used.
 
-Later one SHALL have higher precedence. Non-text elements may only use "="
+The later one SHALL have higher precedence. Non-text elements may only use "="
 
-For example above, lo prevails when both hr and lo is selected. 
+For example, above `lo` prevails when both `hr` and `lo` is selected. 
 
 # Note:
-## To add an event which only shows on specific variants (eg. footnotes, translator comments)
+## To add an event which only shows on specific variants (e.g. footnotes, translator comments)
 ```
 Dialogue: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Empty (Empty text event)
 DialogueTextVariant: Variant, Text (Replace Text (Empty) of above event with real Text)
