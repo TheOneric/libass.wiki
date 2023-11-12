@@ -4,6 +4,7 @@
  - [Differences between libass and VSFilters](https://github.com/libass/libass/wiki/Differences-between-Libass-and-VSFilters)
  - [Fonts across platforms](https://github.com/libass/libass/wiki/Fonts-across-platforms)
  - [libass' ASS Extensions](https://github.com/libass/libass/wiki/Libass'-ASS-Extensions)
+ - [SSA Version History](https://github.com/libass/libass/wiki/SSA-Version-History)
 
 ## libass development
 
