@@ -1,7 +1,3 @@
-===================
-SSA Version History
-===================
-
 This page tries to gather information about older SSA subtitle format
 versions as a historic note. Versions before v4 are not supported by libass
 and not supported properly in VSFilter either.
