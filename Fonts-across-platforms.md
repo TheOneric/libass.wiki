@@ -40,10 +40,10 @@ Mostly verified on Windows XP, 7 and 10. Behaviour related to font managers/dy
 ## `CreateFontIndirect`+`SelectObject` (VSFilter)
 
 * For TrueType fonts, uses names with the same platform and encoding as the first valid Microsoft-platform cmap (if any) or MacRoman cmap (otherwise). Never uses Unicode-platform names.
-* Finds a TrueType font if either its GDI family name (ID 1) or its full name (ID 4) in a language best matching the current system locale equals the sought name:
+* Finds a TrueType font if either its GDI family name (ID 1) or its full name (ID 4) in a language best matching the current [system locale](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-lcid/70feba9f-294e-491e-b6eb-56532684c37f) equals the sought name:
     1. Uses the first name with an exact locale match if it exists.
-    2. Otherwise, uses the first name with the same major language, except for Chinese the first name that is either same-Traditional/Simplified Chinese or English.
-    3. Otherwise, uses the first English name, except for Chinese the first name that is either English or another variant of Chinese.
+    2. Otherwise, uses the first name with the same major language, except for a Chinese locale, the first name that is either same-Traditional/Simplified Chinese or English.
+    3. Otherwise, uses the first English name, except for a Chinese locale, the first name that is another variant of Chinese.
     4. Otherwise, uses the first name.
 * Finds a TrueType font if its _first_ GDI family name (ID 1) in any language (or the second if the first name is the main name per above) equals the sought name.
 * Ignores all other names for TrueType fonts. In particular, does not always find a TrueType font by English name.
