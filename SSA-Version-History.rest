@@ -4,8 +4,8 @@ and not supported properly in VSFilter either.
 For authoring new subs, don’t use legacy SSA versions; use ASS (v4+).
 
 It is based on archived information from the original Sub Station Alpha editor by Kotus
+and basic experiments with a copy of v4.08 without a genlock device
 *(see last section for details and links to the most relevant resources)*.
-So far no testing could be done with installations of Sub Station Alpha itself.
 
 This pretends there are no errors in the documentation and the
 sample files are all valid and what they claim to be, unless
@@ -35,10 +35,12 @@ being truncated means there’s some uncertainty wrt to the exact release dates.
   | The last proper release of SSA was v4.08 on 2000.06.25.
 :v5 Beta:
   released together with v4.08 in 2000.
+  It did not contain any format changes (yet) afaict, only editor improvements.
+
   After that no new updates were posted on the website afaict before it went offline around 2003.
 
 Initially Sub Station Alpha needed a registration key, but by February 1997 a
-valid key was published next to the download and with v2 it became regular freeware [#SSAFreeware]_.
+valid key was published next to the download and during v2 it became regular freeware [#SSAFreeware]_.
 
 
 General File Structure and Notes
@@ -49,7 +51,7 @@ Before this, the available files written by Sub Station Alpha
 still put all headers, styles and events into the typical order,
 but without any empty lines in between or sections.
 
-The ``ScriptType`` header only appears starts to appears in files with v3.
+The ``ScriptType`` header only starts to appears in files with v3.
 However, (except for one early(?) v1 file) there are in-file
 comments indicating the version.
 In some v3 and v4 files there is a leading ``Comment:`` line using v1’s
@@ -58,10 +60,12 @@ a newer SSA program is needed.
 
 | Besides ``Comment:`` events which show up in editors, any line prefixed with ``!:``
   was an in-file comment not visible from editors.
-  Sub Station Alpha used this to document files being created by it and with which major version.
+  Sub Station Alpha used this to document which major version of Sub Station Alpha created the file
+  and insert a link to its webpage.
 | In modern editors and parsers ``!:`` is neither explicitly ignored nor ever written.
-  Beginning with VSFilter, the convention for comments denoting the generating program is to use a ``;`` prefix.
-
+  SSA v4 added ``;``-prefixed lines as comments specific to the ``[Script Info]`` section and
+  changed to recording the creation information with those new comments instead of regular in-file comments.
+  VSFilter and later exclusively use semicolon comments.
 
 
 Embedded Files
@@ -104,16 +108,31 @@ They would **not** show up in files.
 Unlike in VSFilter-flavoured SSAv4 and ASS, Shadow and Outline values are limited to at most 4px
 (and just like in guliverkli1 only integers).
 
+In Sub Station Alpha (confirmed for v4.08, very likely also earlier versions)
+the “opaque box” border style  behaved differently from VSFilter-flavoured ``BorderStyle=3``.
+Instead of putting a rectangle background behind each glyph run,
+a single rectangle covered the whole event (similar to libass’ ``BorderStyle=4``).
+
+.. image:: img/ssa/v4.08_BS3.webp
+  :alt: Screenshot from Sub Station Alpha v4.08 playback, showing a BorderStyle=3 event
+        with a single purple rectangle covering the background of a multi-line Dialogue event.
+
 v4
 --
 ::
 
   Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, TertiaryColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, AlphaLevel, Encoding
 
-v4 added ``Encoding``, made ``AlphaLevel`` do something and
-split Shadow and Outline making it possible to have both simultaneously.
+v4 added ``Encoding`` and split Shadow and Outline making it possible to have both simultaneously.
+
+``AlphaLevel`` still does nothing and the editor will discard any values written in this field
+and renormalise them to 0 on saving.
 
 According to v4’s progress report and docs a non-zero shadow will enforce a 1px outline.
+
+Reminder: v4.08’s ``BorderStyle=3`` acts differently from VSFilter-flavoured ``BorderStyle=3``.
+And unlike ``BorderStyle=1``, ``BorderStyle=3`` can still not be combined with shadows.
+
 
 v3
 --
@@ -127,7 +146,7 @@ be *ignored* and different available sample files write both ``0`` and ``255`` i
 this position indicating that one really should just discard it [#v3UnfinishedFeatures]_.
 
 Furthermore, instead of ``BorderStyle`` the docs call this field ``FontEffect``, and ``BackColour`` is called ``ShadowColour`` (reminder: ``Outline`` and ``Shadow`` aren't split yet).
-How exactly this worked is a bit tricky since the v3 format doc, v3 user guide,
+How exactly this worked is a bit tricky to nail down since the v3 format doc, v3 user guide,
 Kotus’ news announcements and sample files disagree with each other.
 
 | The v3 format doc claim this were a boolean field toggling Shadow on/off
@@ -157,6 +176,11 @@ b) ``FontEffect`` is a enum-like with
 This matches up with modern ``BorderStyle=1,3``
 and would explain why there is no ``BorderStyle=2`` [#FontEffectReconstruction]_.
 
+This is further supported by BAKAsub’s source code, a independent implementation
+intending to be SSA3-compatible, which declared its ShadowType enum members in the order
+``SHADOW_NONE``, ``SHADOW_OUTLINE``, ``SHADOW_DROP``, ``SHADOW_BOX`` and ``SHADOW_ALPHA_BOX``.
+The last one does not have a corresponding in SSA docs or v4.08’s GUI afaict
+and might be a BAKAsub extension.
 
 v1 - v2
 -------
@@ -193,6 +217,9 @@ Both v3 and v4 support the same set of event types:
 - Movie
 - Sound
 - Command
+
+There are no records if or which types v3 added, but
+`v2 added Sound and Movie <https://web.archive.org/web/19970203214512/http://www.eswat.demon.co.uk/programdetails.html>`_ events.
 
 
 Override Tags
@@ -232,17 +259,29 @@ Further Remarks and Observations
 - Version 3.02 (1997.12.24) added JS2SSA.EXE by Elfreya to convert JACOsub files to SSA
   while retaining colour information etc *(in the previous internal import they were discarded)*
 - Sub Station Alpha could import at least the following other formats:
-   - JACOsub, 
-   - SubSonic
-   - ZeroG
-   - Macsub
-   - ``*.odd``
-   - ``*.tts``
+   - JACOsub ``*.js``)
+   - SubSonic ``*.sub``)
+   - ZeroG ``*.zeg``)
+   - Macsub ``*.mac``
+   - Phoenix Japanimation ``*.pjs``
+   - Turbo Titler ``*.tts``
+   - RealText ``*.rt``
+   - Plain Text ``*.txt``
+   - The docs also mention importing ``*.odd`` files,
+     but this extension doesn't show up in v4.08’s open dialogue.
 - ``PlayDepth`` and ``Timer`` ≠ ``100.0000`` are used even in some of the available files
 - The descriptions make it clear that ``Collision: Reverse`` was meant to precalculate
   the positions of all implicitly positioned events, such that earlier ones appear above
   later ones while still not being moved after their initial appearance. This is impossible
-  to support on softsub renderers who might receive their data in streams. *(And no one supports it now)*
+  to support on softsub renderers with the current muxing conventions or when
+  subtitle data is streamed without regards to overlapping events.
+  *(And no one supports it now)*
+- “smart wrapping” already existed, but it was apparently not a script header, but an editor setting
+- At least for v4.08 Sub Station Alpha is usable without a genlock device.
+  The preview only shows a single event and doesn't render all features, but
+  the edit-playback mode will fully render everything in fullscreen on a blank background.
+
+
 
 Notes on VSFilter
 =================
@@ -253,6 +292,15 @@ For one, only Dialogue (and effectively Comment) events are implemented,
 it does not parse section headers or format lines,
 the shift direction of vertically middle aligned subs is reversed
 and probably many deviations on edgecases.
+
+As noted in the Styles section, ``BorderStyle=3`` of genuine v4 used a single Rectangle for the whole event instead of one rectangle per glyph run.
+
+Genuine v4 did not actually use the ``AlphaLevel`` field.
+
+VSFilter does not recolour implicitly positioned events which are shifted to avoid collisions.
+
+In VSFilter many argument-less tags reset to the style’s value.
+In Sub Station Alpha (v4.08), e.g. an empty colour tag instead acts as if a zero was passed in.
 
 In practice, virtually all SSAv4 files distributed as softsubs expect VSFilter-flavour SSAv4,
 so this is what libass also implements (or rather aims to implement) [#SSASoftSub]_.
@@ -275,6 +323,9 @@ Resources consulted
 - `v2.99 News Page <https://web.archive.org/web/19971008184402/http://www.eswat.demon.co.uk/whatsnew.html>`_
 - `v4 progress report <https://web.archive.org/web/19990219231829/http://www.eswat.demon.co.uk/v4progress.html>`_
 - `v5 Preview News <https://web.archive.org/web/20030625191413/http://www.eswat.demon.co.uk/OnscreenSubs.html>`_
+- `Archived v4.08 installer <https://web.archive.org/web/20011217163505/http://fansubs.org/files/programs/Windows/SSA/SSAinstall.exe>`_
+- `BAKAsub source code <https://web.archive.org/web/20000817091619/http://www.allusion.net/bakasub/>`_
+  *(independent re-implementation of SSAv3; might not be fully accurate or contain custom extensions)*
 - Sample file IDs for v3: 2177777, 2177778, 2237051, 2237052, 2406573
 - Sample file IDs for v2: 2400678, 2400680
 - Sample file IDs for v1: 886358, 886364, 890545
@@ -282,20 +333,88 @@ Resources consulted
 Missing pieces
 --------------
 
-I *(Oneric)* couldn't procure format docs for v2 or any docs for v1.
+I *(Oneric)* couldn't locate format docs for v2 or any docs for v1.
 
-The lack of tests with actual Sub Station Alpha installations is,
-due to me only having the executables for a few versions
-(16-bit v2.02, 32-bit v4.08 and the v5 preview) and none of
-the additional DLLs which are supposedly required.
-I’m also not sure from which point on (if at all) Sub Station Alpha
-works without a genlock device or whether there are virtual genlocks
-for Win98/95 VMs.
+I also don't have binaries of SSAv1 or v3.
+While I have binaries for v2.02 and v2.99, the companion DLL packs are missing
+and at least with the replacements I grabbed from random sites on the internet,
+both binaries just crash with an “OLE automation error” on startup in Windows 98 SE.
 
 If you have access to more documentation, genuine Sub Station Alpha file pre-v4,
 a backup of SSA’s mailing list or any other further information, it would be awesome
 if you could share them.
 See libass’ readme for our IRC.
+
+Screenshots from Sub Station Alpha v4.08
+========================================
+
+General GUI
+-----------
+.. image:: img/ssa/v4.08_GUI.webp
+  :alt: Showing the general GUI, with toolbar enabled.
+        A BorderStyle=3 event is selected and show in the preview.
+
+.. image:: img/ssa/v4.08_style.webp
+  :alt: The style editor and style manager.
+
+.. image:: img/ssa/v4.08_import_formats.webp
+  :alt: The open dialogue. Besides SSA it supports opening
+        JACOsub (*.js), ZeroG (*.zeg), Subsonic (*.sub),
+        Macsub (*.mac), Phoenix Japanimation (*.pjs),
+        RealText (*.rt), TurboTitler (*.tts) and Plain Text (*.txt).
+
+.. image:: img/ssa/v4.08_export_formats.webp
+  :alt: The save dialogue. Besides SSA it supports exporting as
+        JACOsub (*.js), ZeroG (*.zeg), Subsonic (*.sub),
+        Macsub (*.mac), Phoenix Japanimation (*.pjs),
+        RealText (*.rt), TurboTitler (*.tts).
+
+.. image:: img/ssa/v4.08_genlock_selection.webp
+  :alt: Drop down menu listing supported Genlocks. Available are
+        Multigen/Deltascan, GLock VGA+, Pixelock, “Other Genlock”
+        but only the first and last are selectable here.
+        Furthermore there are two more greyed-out actions
+        “Insert Genlock Command” and “Direct Control”.
+
+Text Colouring
+--------------
+.. image:: img/ssa/v4.08_collision_style.webp
+  :alt: Definition of the Style used for collision and karaoke tests.
+
+.. image:: img/ssa/v4.08_collision_playback.webp
+  :alt: Three colliding events rendered in edit playback mode.
+        They use Primary, Secondary and Tertiary Colour in that order.
+
+.. image:: img/ssa/v4.08_karaoke_def.webp
+  :alt: Event Text and settings for a karaoke event.
+        Notably, not only are karaoke override tags used, but the Effect is also set to Karaoke.
+
+.. image:: img/ssa/v4.08_karaoke_playback.webp
+  :alt: The karaoke event being rendered in edit-playback mode.
+        It goes from Secondary to Primary Colour.
+
+.. image:: img/ssa/v4.08_emptyColourTagDoesNotResetToStyle.webp
+  :alt: A showcase of an empty colour override tag not using the style’s colour, but black (as if zero was passed in).
+
+Settings
+--------
+.. image:: img/ssa/v4.08_settings_general.webp
+  :alt: The “General” tab of the preference dialogue.
+
+.. image:: img/ssa/v4.08_settings_display.webp
+  :alt: The “Display” tab of the preference dialogue.
+
+.. image:: img/ssa/v4.08_settings_playback.webp
+  :alt: The “Playback” tab of the preference dialogue.
+
+.. image:: img/ssa/v4.08_settings_edit-mode-playback.webp
+  :alt: The “Edit-Mode Playback” tab of the preference dialogue.
+
+.. image:: img/ssa/v4.08_settings_transitionfx.webp
+  :alt: The “Transition FX” tab of the preference dialogue.
+
+.. image:: img/ssa/v4.08_settings_spellchecker.webp
+  :alt: The “Spell Checker” tab of the preference dialogue.
 
 
 ------------
