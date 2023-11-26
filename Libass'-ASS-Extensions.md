@@ -93,7 +93,8 @@ See the following image for illustration. Notice how the colour of the box diffe
 
 [//]: # (Previous version: https://github.com/TheOneric/libass/blob/libass_wiki/images/IMG/borderstyles-illustration_0.14.png)
 
-<p align="center">[[https://raw.githubusercontent.com/TheOneric/libass/libass_wiki/images/IMG/borderstyles-illustration_after-0.14.png]]
+<p align="center">
+[[img/borderstyles-illustration.png]]
 
 The style used corresponds to `{\bord2.5\3c&H&28DB00\3a&H77}{\shad4\4c&H000000\4a&H99}` with only the `BorderStyle` field changing between the images..
  </p>
