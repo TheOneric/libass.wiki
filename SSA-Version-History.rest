@@ -179,7 +179,7 @@ and would explain why there is no ``BorderStyle=2`` [#FontEffectReconstruction]_
 This is further supported by BAKAsub’s source code, a independent implementation
 intending to be SSA3-compatible, which declared its ShadowType enum members in the order
 ``SHADOW_NONE``, ``SHADOW_OUTLINE``, ``SHADOW_DROP``, ``SHADOW_BOX`` and ``SHADOW_ALPHA_BOX``.
-The last one does not have a corresponding in SSA docs or v4.08’s GUI afaict
+The last one does not have a corresponding type in SSA docs or v4.08’s GUI afaict
 and might be a BAKAsub extension.
 
 v1 - v2
@@ -442,8 +442,8 @@ Settings
                                Also the user guide suggest just setting shadow/border width to 0 already disables
                                them completely, meaning ``FontEffect=0`` as a disable would be superfluous.
 
-.. [#CommentEvent] Ironically libass does currently not parse ``Comment`` events at all
-                   resulting in a warning about a “not understood” line being logged for each of them.
+.. [#CommentEvent] Ironically libass not parsing ``Comment`` events at all resulted in a message
+                   about a “not understood” line being logged for each of them untile late 2023.
 
 .. [#SSASoftSub] Also, some of Sub Station Alpha’s features like the Command event
                  just don't make any sense for softsubs.
