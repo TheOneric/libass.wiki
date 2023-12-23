@@ -1,6 +1,7 @@
 ## Informational Pages
 
  - [Home](https://github.com/libass/libass/wiki)
+ - [ASS File Format Guide](https://github.com/libass/libass/wiki/ASS-File-Format-Guide)
  - [Differences between libass and VSFilters](https://github.com/libass/libass/wiki/Differences-between-Libass-and-VSFilters)
  - [Fonts across platforms](https://github.com/libass/libass/wiki/Fonts-across-platforms)
  - [libass' ASS Extensions](https://github.com/libass/libass/wiki/Libass'-ASS-Extensions)
