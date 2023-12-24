@@ -300,7 +300,7 @@ Except for the final `Text` field, no field values are allowed to contain commas
    Implicitly positioned events with a different `Layer` value do never count as colliding.
 - `Start`/`End`: The start/end time of the event; it will only be shown in between those times;
    start is in- and end exclusive.
-   The format is `h:mm:ss.dd`, with `h` being hours and can be in the range `[0, 2³¹-1]`,
+   The format is `h:mm:ss.dd`, with `h` being hours and can be in the range `[0, 595]`,
    `mm` being minutes and a two-digit value in `[00, 60]`,
    `ss` being seconds and also a two-digit value in `[00, 60]`
    and `dd` being deciseconds and a two-digit value in the range `[00, 99]`.  
