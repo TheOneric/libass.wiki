@@ -101,20 +101,27 @@ Set this to `yes`.<sup name="f_sbas-no">[sbas-no](#ft_sbas-no)</sup>
 
 #### YCbCr Matrix
 
-SHOULD be set to `None`;
-this will use the full sRGB colours exactly as specified
-in the subtitle file whenever possible.
-
-The only reasons to not use `None` are if you need to deal with very old VSFilter
-or to keep the colours exactly identical to a hardsubbed version baked into a
-video which for some reasons is stuck with limited colour range.  
-If you really cannot use `None`, set this to match the video’s colourspace.
 Valid ranges are `PC` for full-range and `TV` for restricted range.
 Valid colour spaces are `601` (BT601), `709` (BT709), `240M` (SMPTE240M) and `FCC`.
-Valid header values are then `<range>.<colour space>`, e.g. `TV.601`.
-If the value is set to something other than none or not set,
-colours will be mangled as described in `ass_types.h`.
+Valid header values are then `<range>.<colour space>`, e.g. `TV.601`
+and the special value `None`.
+
+If the video’s colourspace is BT601 or BT709 it MUST be
+set to exactly match the video’s colourpsace and range.
+Otherwise it MUST be set to `None`.
 <sup name="f_ycbcr">[ycbcr](#ft_ycbcr)</sup>
+
+Following these isntructions will ensure, the final colours effectively exactly
+match the sRGB values specified in ASS. Diverging from this, will lead to colours
+being mangled as described in `ass_types.h`.
+
+When porting an existing script to a new video:
+ - if the script + original video followed the guidelines here or specifies
+   a value matching the video colourspace, overwrite the header based on
+   the new video using the above instructions. No further action wrt colours
+   should be required.
+ - if the original script did not follow the guidelines,
+   overwrite the header and readjust all colours.
 
 #### LayoutResX and LayoutResY
 
@@ -461,7 +468,9 @@ of backwards compatibility with the original Sub Station Alpha.
 <b name="ft_ycbcr">ycbcr</b>:
 However, some libass users do not follow the colour mangling instructions
 laid out in `ass_types.h` and always act like `None` regardless.
-Thus again, prefer to use `None` if you can.
+Also some software is unfortunately buggy with values other than `*.601`,
+`*.709` or `None` and some struggle(s|ed) even with `None`.  
+Following the recommendations should allow you to avoid all those issues.
 [↩](#f_ycbcr)
 
 <b name="ft_q3">q3</b>:
