@@ -107,11 +107,11 @@ Valid header values are then `<range>.<colour space>`, e.g. `TV.601`
 and the special value `None`.
 
 If the video’s colourspace is BT601 or BT709 it MUST be
-set to exactly match the video’s colourpsace and range.
+set to exactly match the video’s colourspace and range.
 Otherwise it MUST be set to `None`.
 <sup name="f_ycbcr">[ycbcr](#ft_ycbcr)</sup>
 
-Following these isntructions will ensure, the final colours effectively exactly
+Following these instructions will ensure, the final colours effectively exactly
 match the sRGB values specified in ASS. Diverging from this, will lead to colours
 being mangled as described in `ass_types.h`.
 
