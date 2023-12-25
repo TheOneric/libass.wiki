@@ -137,7 +137,7 @@ if the display aspect ratio of the original video matches the display aspect rat
 of the new video. (If the script didn't yet set the headers, treat it as if it set
 them to the *storage* resolution of the original video and set it explicitly in the new file.)
 
-If the aspect ratios do *not* match, many manual changes/fixups for positions, transforms
+If the display aspect ratios do *not* match, many manual changes/fixups for positions, transforms
 and other properties are required anyway. Discard the old value, set them as described above
 and carefully make sure to fix up everything looking odd.
 
@@ -214,7 +214,7 @@ the latter is allowed to be shifted into playback margins and must not expect an
 
 The full format is:
 ```
-Format: Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginT, MarginB, Encoding, RelativeTo
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginT, MarginB, Encoding, RelativeTo
 ```
 But unlike for other format versions, v4++ files SHOULD NOT actually include this `Format:` line.
 
