@@ -178,6 +178,11 @@ but can be used to record metadata about the script:
 You may put any freeform data into their values as long as it doesn’t contain
 line breaks or other ASCII control sequences.
 
+If you want to include even more or more fine-grained metadata, you can use the
+special `!` header to do so. It can be specified multiple times, its values are
+also freeform data and will never affect rendering. Editors should preserve them.
+For example `!: Release Date: 2009-08-07`.
+
 ## Style Sections
 
 The section header and content differs depending on the format version.
