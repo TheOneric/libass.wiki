@@ -61,6 +61,10 @@ For the benefit of otherwise buggy editors, an UTF-8 BOM SHOULD be added at the 
 Unless where indicated otherwise, integers and decimals MUST be in base 10
 and MUST NOT add any leading or trailing zeroes.
 
+ASS coordinates have their origin (`(0, 0)`) in the top left.
+`x` is the horizontal axis growing to the right
+and `y` the vertical axis growing downwards.
+
 ## Section: Script Info
 
 The section header is `[Script Info]`.
@@ -204,13 +208,40 @@ followed by multiple `,`-delimited fields. Unlike in the `Format:` line,
 
 The field count and order matches the `Format:` line shown above.
 
+Boolean values MUST use `0` for “false” and `-1` for “true” in `Style:` lines.  
+Colour values MUST use hexadecimal values with a `&H` prefix.
+If the value includes an alpha channel (all colour values in the `Style:` line do),
+the order is `ABGR`. An alpha value of `&H00` means fully opaque and
+a value of of `&HFF` fully transparent, i.e. invisible.
+For override tags which do not accept an alpha channel,
+only `BGR` and no alpha MUST be specified.
+
+All used font and their variants MUST exists
+and MUST be attached to the final release.
+
 - `Name` MUST be a unique, non-empty string which MUST NOT start or end with whitespace.
   It is used later to refer to and use the defined style.
-- `Encoding` MUST always be set to `1`.
+- `Fontname` sets the family name of the desired font. MUST NOT be longer than
+   31 characters and the font’s family names MUST match on all platforms.
+- `Spacing`: floating point; applies spacing between each glyph.
+   It is not advisable to use this with scripts depending on complex shaping.
 - `BorderStyle` may be either `1` for regular outlines expanding the
    shape of the glyphs or `3` to use rectangular boxes instead.
+- `Alignment`: see `\an` for permissible values
+- `Encoding` MUST always be set to `1`.
 
-For all other fields, refer to [Aegisub’s style documentation](https://aegisub.org/docs/latest/styles/#the-style-editor).
+Otherwise the type of each field is<sup name="f_isr-fp"><a href="#ft_isr-fp">isr-fp</a></sup>:
+- `Fontsize`: floating point
+- `PrimaryColour`, `SecondaryColour`, `OutlineColour`, `BackColour`:
+  a colour value including an alpha channel
+- `Bold`, `Italic`, `Underline`, `StrikeOut`: boolean
+- `ScaleX`, `ScaleY`: floating point
+- `Outline`, `Shadow`: floating point
+- `Angle`: floating point
+- `MarginL`, `MarginR`, `MarginV`: integer
+
+For more information, refer to
+[Aegisub’s style documentation](https://aegisub.org/docs/latest/styles/#the-style-editor).
 *(In case of conflict between Aegisub documentation and this document, stick to the guidelines laid out here.)*
 
 ### v4++ (ASS2) Style
@@ -239,8 +270,8 @@ The format of `Style:` lines is
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, TertiaryColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, AlphaLevel, Encoding
 ```
 
-Note that alignment values in SSA differ from those in ASS.
-`AlphaLevel` does not affect shadows, those always use `&H80&` in VSFilter-flavoured SSAv4.
+Note that alignment values in SSA differ from those in ASS; see `\a`.
+`AlphaLevel` does not affect shadows, those always use `&H80` in VSFilter-flavoured SSAv4.
 <sup name="f_AlphaLevel">[AlphaLevel](#ft_AlphaLevel)</sup>
 
 ## Section: Fonts
@@ -485,6 +516,13 @@ This mode is unsupported in libass and just treated the same as `0`.
 Do NOT use `3`. If you wish to achieve a specific linebreaking style,
 instead use `2`/`\q2` with explicit forced linebreaks `\N`.
 [↩](#f_q3)
+
+<b name="ft_isr-fp">isr-fp</b>:
+MPC-HC ISR does not accept floating point values in most places
+and neither did the original guliverkli(2) VSFilter.
+However, all other renderers do support it for a long time already and
+floating point values are already widely used in existing releases.
+[↩](#f_isr-fp)
 
 <b name="ft_ktLibassSupport">ktLibassSupport</b>:
 `\kt` is supported in libass since release 0.17.0 *(released 2022-11-30; commit merged 2022-10-14)*.
