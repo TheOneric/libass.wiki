@@ -213,7 +213,7 @@ The introduction of `LayoutRes{X,Y}` headers was coordinated between active VSFi
 <tr>
   <td><strong>pinterf/xy-VSFilter</strong></td>
   <td><a href="https://github.com/pinterf/xy-VSFilter/commit/15390e5fb97465cb939888dd267a9eb67d06b229">15390e5</a> (2023-01-18)</td>
-  <td><i>3.2.0.809 (2024-01-02)</i></td>
+  <td>3.2.0.809 (2024-01-02)</td>
 </tr>
 <tr>
   <td><strong>MPC-HC ISR</strong></td>
