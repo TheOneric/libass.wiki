@@ -386,6 +386,8 @@ With the exception of `\kt` descriptions of all available override tags
 and their general behaviour can be found with examples and images in
 [Aegisub’s documentation](https://aegisub.org/docs/latest/ass_tags/).
 
+`\fe` MUST NOT be used and `\blur` SHOULD be preferred over `\be`.
+
 `\kt` allows to set the *start* time of the next karaoke syllable relative to the event’s start.
 <sup name="f_ktLibassSupport">[ktLibassSupport](#ft_ktLibassSupport)</sup>
 (In absence of `\kt` tags the starting time is the sum of all previous karaoke syllable’s duration.)
