@@ -1,7 +1,8 @@
 This page tries to gather information about older SSA subtitle format
 versions as a historic note. Versions before v4 are not supported by libass
 and not supported properly in VSFilter either.
-For authoring new subs, don’t use legacy SSA versions; use ASS (v4+).
+For authoring new subs, don’t use legacy SSA versions; use ASS (v4+) and see the
+`ASS File Format Guide <https://github.com/libass/libass/wiki/ASS-File-Format-Guide>`_.
 
 It is based on archived information from the original Sub Station Alpha editor by Kotus
 and basic experiments with a copy of v4.08 without a genlock device
