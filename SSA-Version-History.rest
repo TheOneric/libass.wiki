@@ -53,7 +53,7 @@ still put all headers, styles and events into the typical order,
 but without any empty lines in between or sections.
 
 The ``ScriptType`` header only starts to appears in files with v3.
-However, (except for one early(?) v1 file) there are in-file
+However, except for many (early?) v1 files, there are in-file
 comments indicating the version.
 In some v3 and v4 files there is a leading ``Comment:`` line using v1’s
 event format informing any readers about the version of this file and that
@@ -68,6 +68,13 @@ a newer SSA program is needed.
   changed to recording the creation information with those new comments instead of regular in-file comments.
   VSFilter and later exclusively use semicolon comments.
 
+File Headers
+============
+
+In the sample files, v1 files only set the ``Timer`` header.
+In v2 files ``Synch Point`` and all the usual metadata headers already appear.
+
+Only with v3 ``PlayRes{X,Y}``, ``PlayDepth`` and ``Collisions`` begin to show up.
 
 Embedded Files
 ==============
@@ -221,6 +228,11 @@ Both v3 and v4 support the same set of event types:
 
 There are no records if or which types v3 added, but
 `v2 added Sound and Movie <https://web.archive.org/web/19970203214512/http://www.eswat.demon.co.uk/programdetails.html>`_ events.
+Our sample files only use `Dialogue` and `Comment` events.
+
+Across all v1-v4 files some also have `Wav:` lines with a path to an audio file
+at the beginning. Those lines do not follow the usual format and are not
+mentioned in the available documentation. Their purpose is unclear.
 
 
 Override Tags
@@ -243,14 +255,14 @@ Pre v3
 Prior to v2.99 *all* override tags always applied to the whole event.
 
 Due to missing documentation we don't know what exactly was supported, but in our
-(very small selection of) sample files the earliest version containing each of v3’s tags were:
+selection of sample files the earliest version containing each of v3’s tags were:
 
 - ``\k``:   -
 - ``\a``:   v2
 - ``\c``:   v2
 - ``\fs``:  v2
 - ``\fn``:  v2
-- ``\i``:   -
+- ``\i``:   v2
 - ``\b``:   -
 - ``\n``:   v1
 
@@ -270,6 +282,8 @@ Further Remarks and Observations
    - Plain Text ``*.txt``
    - The docs also mention importing ``*.odd`` files,
      but this extension doesn't show up in v4.08’s open dialogue.
+- At least the one sample which identifies itself as ``2.99`` only does so in credits added by the subbers.
+  It seems there was no dedicated version comment (and also no ``ScriptType` header yet) for 2.99.
 - ``PlayDepth`` and ``Timer`` ≠ ``100.0000`` are used even in some of the available files
 - The descriptions make it clear that ``Collision: Reverse`` was meant to precalculate
   the positions of all implicitly positioned events, such that earlier ones appear above
@@ -327,14 +341,45 @@ Resources consulted
 - `Archived v4.08 installer <https://web.archive.org/web/20011217163505/http://fansubs.org/files/programs/Windows/SSA/SSAinstall.exe>`_
 - `BAKAsub source code <https://web.archive.org/web/20000817091619/http://www.allusion.net/bakasub/>`_
   *(independent re-implementation of SSAv3; might not be fully accurate or contain custom extensions)*
-- Sample file IDs for v3: 2177777, 2177778, 2237051, 2237052, 2406573
-- Sample file IDs for v2: 2400678, 2400680
-- Sample file IDs for v1: 886358, 886364, 890545
+
+Sample Files
+------------
+
+**(Early?) v1 without a v1 marker**::
+
+    890545  890545 5677014 5677015 5677016 5677017 5677018 5677019 5677020 5677021 5677022 5677023 5677024 5677025 5677026 5677027 5677028 5677029
+   5677030 5677031 5677032 5677033 5677034 5677035 5677036 5677037 5677038 5677039 5677040 5677041 5677042 5677043 5677044 5677045 5677056 5677057
+   5677058 5677059 5677060 5677061 5677064 5677065 5677066 5684126 5684127 5684128 5684129 5684130 5684131 5684132 5684133 5684134 5684135 5684136
+   5684137 5684138 5684139 5684140 5684141 5684142 5684143 5684144 5684145 5684146 5684147 5684148 5684149 5684150 5684151 5684152 5684153 5684154
+   5684155 5684156 5684157 5684158 5684159 5684160 5684161 5684162 5684163 5684164 5684165 5684166 5684167 5684168 5684169 5684174 5684175 5684176
+   5684177 5684178 5684179 5684180 5684181 5684182 5684183 5684184 5684185 5684186 5684187 5684188 5684189 5684190 5684191 5684192 5684193 5684194
+   5684195 5684196 5684197 5684198 5684199 5684202 5684203 5684204 5684205 5684206 5684207 5684208 5684209 5684210 5684211 5684212 5684213 5684214
+   5684215 5684216 5684217 5684218 5684219 5684220 5684221 5684222 5684223 5684224 5684225 5684226 5684227 5684228 5684229 5684230 5684231 5684232
+   5684233 5684234 5684235 5684236 5684237 5684238 5684239 5684240 5684241 5684242 5684245 5684246 5684247 5684248 5684249 5684252 5684253 5684254
+   5684255 5684256 5684258 5684259 5684260 5684261 5684262 5684263 5684264 5684265 5684266 5684267 5684268 5684269 5684270 5684271 5684272 5684273
+   5684274 5684275 5684276 5684277 5684278 5684279 5684280 5684281 5684282 5684283 5684284 5684285 5684286 5684287 5684288 5684289 5684290 5684291
+   5684292 5684293 5684294 5684295 5684296 5684297 5684298 5684300 5684301 5684302 5684303 5684304 5684305 5684306 5684307 5684308 5684309 5684310
+   5684311 5684312 5684313 5684314 5684315 5684316 5684317 5684318 5684319 5684322
+
+**v1 (with version comment)**::
+
+   886358  886358  886364   886364 5677010 5677011 5677012 5677013 5677062 5677063 5684170 5684171 5684172 5684173 5684200 5684201 5684250 5684257 5684299
+
+**v2 and v2.99**::
+
+   2400678 2400680 5684243 5684244 5684251 5684321 5684325 5684326 5684327 5684328 5684329 5684330 5684331 5684332 5684333 5684334 5684336 5684337
+   5684338 5684339 5684340 5684341
+   # Self-declared as v2.99:
+   5684335
+
+**v3**::
+
+   2177777 2177778 2237051 2237052 2406573 5643546 5684323 5684324
 
 Missing pieces
 --------------
 
-I *(Oneric)* couldn't locate format docs for v2 or any docs for v1.
+So far no format docs for v2 or any docs for v1 could be located.
 
 I also don't have binaries of SSAv1 or v3.
 While I have binaries for v2.02 and v2.99, the companion DLL packs are missing
@@ -344,7 +389,7 @@ both binaries just crash with an “OLE automation error” on startup in Window
 If you have access to more documentation, genuine Sub Station Alpha file pre-v4,
 a backup of SSA’s mailing list or any other further information, it would be awesome
 if you could share them.
-See libass’ readme for our IRC.
+See libass’ readme for our IRC and feel free to ping Oneric.
 
 Screenshots from Sub Station Alpha v4.08
 ========================================
@@ -444,7 +489,7 @@ Settings
                                them completely, meaning ``FontEffect=0`` as a disable would be superfluous.
 
 .. [#CommentEvent] Ironically libass not parsing ``Comment`` events at all resulted in a message
-                   about a “not understood” line being logged for each of them untile late 2023.
+                   about a “not understood” line being logged for each of them until late 2023.
 
 .. [#SSASoftSub] Also, some of Sub Station Alpha’s features like the Command event
                  just don't make any sense for softsubs.
