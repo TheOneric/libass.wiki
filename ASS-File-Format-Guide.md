@@ -343,7 +343,8 @@ Except for the final `Text` field, no field values are allowed to contain commas
    Implicitly positioned events with a different `Layer` value do never count as colliding.
 - `Start`/`End`: The start/end time of the event; it will only be shown in between those times;
    start is in- and end exclusive.
-   The format is `h:mm:ss.dd`, with `h` being hours and can be in the range `[0, 595]`,
+   The format is `h:mm:ss.dd`, with `h` being hours and can be in the range `[0, 595]`
+   <sup name="f_hoursEditors">[hoursEditors](#ft_hoursEditors)</sup>,
    `mm` being minutes and a two-digit value in `[00, 60]`,
    `ss` being seconds and also a two-digit value in `[00, 60]`
    and `dd` being deciseconds and a two-digit value in the range `[00, 99]`.  
@@ -534,6 +535,14 @@ It has been supported in VSFilter since guliverkli r453, release 2.37 *(both 200
 <b name="ft_AlphaLevel">AlphaLevel</b>:
 In genuine Sub Station Alpha SSAv4, `AlphaLevel` has no effect.
 [↩](#f_AlphaLevel)
+
+<b name="ft_hoursEditors">hoursEditors</b>:
+At the time of writing (2024-01-07), Aegisub and potetntially Kainote don’t
+easily allow creating multi-digit hour timestamps. The latter even truncates
+parsed timestamps to less than 10h atm.  
+There is no reason for this in any recent’ish renderers and muxers,
+so this limit is expected to be lifted soon.
+[↩](#f_hoursEditors)
 
 <b name="ft_fadeaway">fadeaway</b>:
 For all effect types, VSFilter also supports an additional,
