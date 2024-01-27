@@ -358,6 +358,7 @@ Further Remarks and Observations
   subtitle data is streamed without regards to overlapping events.
   *(And no one supports it now)*
 - “smart wrapping” already existed, but it was apparently not a script header, but an editor setting
+- similarly a “continuous karaoke highlighting” option was added in v4 acting like ``\kf``
 - At least for v4.08 Sub Station Alpha is usable without a genlock device.
   The preview only shows a single event and doesn't render all features, but
   the edit-playback mode will fully render everything in fullscreen on a blank background.
