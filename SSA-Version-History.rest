@@ -229,14 +229,14 @@ Both v3 and v4 support the same set of event types:
 
 There are no records if or which types v3 added, but
 `v2 added Sound and Movie <https://web.archive.org/web/19970203214512/http://www.eswat.demon.co.uk/programdetails.html>`_ events.
-Our v1-v2 sample files only use `Dialogue` and `Comment` events.
+Our v1-v2 sample files only use ``Dialogue`` and ``Comment`` events.
 *(ScriptClub Archive contain v3 files with picture and sound and v4 with command events.)*
 
-Across all v1-v4 files some also have `Wav:` lines with a path to an audio file
+Across all v1-v4 files some also have ``Wav:`` lines with a path to an audio file
 at the beginning. Those lines do not follow the usual format and are not
 mentioned in the available documentation. Their purpose is unclear.
 
-Some but not all `Comment` lines in v2 and v1 files have non-Text, non-Effect
+Some but not all ``Comment`` lines in v2 and v1 files have non-Text, non-Effect
 fields stripped. In v1 many comment lines have timing and actor information
 stripped from their respective fields but prepended it to the comment’s text.
 
@@ -288,7 +288,7 @@ In our samples the following are used:
 - ``\N`` without argument
 - ``\C`` with arguments ``1``, ``3`` to ``7`` and ``F``
 
-Some sample lines suggest, the effect of those tags is cancelled by `\\N``, e.g.
+Some sample lines suggest, the effect of those tags is cancelled by ``\\N``, e.g.
 
 ::
 
@@ -315,9 +315,9 @@ interpretation (drawing from similarity to later versions):
 - ``\n`` and ``\N`` are both forced linebreaks with the latter terminating override effects
   *(until v4 later versions exclusively use lowercase)*
 - ``\C`` chooses between predefined colour values. Those values cannot come from
-the style since we have sample files using this without any styles or with fewer
-style colours (4 per style) than the used argument values.
-- ``\F`` unknown
+  the style since we have sample files using this without any styles or with fewer
+  style colours (4 per style) than the used argument values.
+- ``\F`` unknown, possibly something wrt to font selection or size
 
 While ``{}`` override blocks did not yet exists, actor names in the even field
 were often put in curly braces and the two v1 files (5684184, 5684278) which
@@ -338,9 +338,9 @@ Further Remarks and Observations
 - Version 3.02 (1997.12.24) added JS2SSA.EXE by Elfreya to convert JACOsub files to SSA
   while retaining colour information etc *(in the previous internal import they were discarded)*
 - Sub Station Alpha could import at least the following other formats:
-   - JACOsub ``*.js``)
-   - SubSonic ``*.sub``)
-   - ZeroG ``*.zeg``)
+   - JACOsub ``*.js``
+   - SubSonic ``*.sub``
+   - ZeroG ``*.zeg``
    - Macsub ``*.mac``
    - Phoenix Japanimation ``*.pjs``
    - Turbo Titler ``*.tts``
@@ -349,7 +349,7 @@ Further Remarks and Observations
    - The docs also mention importing ``*.odd`` files,
      but this extension doesn't show up in v4.08’s open dialogue.
 - At least the one sample which identifies itself as ``2.99`` only does so in credits added by the subbers.
-  It seems there was no dedicated version comment (and also no ``ScriptType` header yet) for 2.99.
+  It seems there was no dedicated version comment (and also no ``ScriptType`` header yet) for 2.99.
 - ``PlayDepth`` and ``Timer`` ≠ ``100.0000`` are used even in some of the available files
 - The descriptions make it clear that ``Collision: Reverse`` was meant to precalculate
   the positions of all implicitly positioned events, such that earlier ones appear above
@@ -388,7 +388,7 @@ In practice, virtually all SSAv4 files distributed as softsubs expect VSFilter-f
 so this is what libass also implements (or rather aims to implement) [#SSASoftSub]_.
 
 | Note, VSFilter will reject SSA files prior to v4, since it only accepts files
-  which contain at least one section header other than `[Fonts]`, but section headers
+  which contain at least one section header other than ``[Fonts]``, but section headers
   were only introduced in v4.
   *(This is despite it not parsing or caring about sections otherwise.)*
 | It thus seems safe to assume any SSA file ≤v3 found in the wild, does indeed
