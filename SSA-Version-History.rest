@@ -211,7 +211,7 @@ Later versions just use an empty string for this.
 
 In v3 ``Karaoke`` and ``Scroll up`` were supported.
 
-v4 added ``Banner``.
+v4 added ``Banner`` [#v3Banner]_.
 
 Event Types
 ===========
@@ -229,7 +229,8 @@ Both v3 and v4 support the same set of event types:
 
 There are no records if or which types v3 added, but
 `v2 added Sound and Movie <https://web.archive.org/web/19970203214512/http://www.eswat.demon.co.uk/programdetails.html>`_ events.
-Our sample files only use `Dialogue` and `Comment` events.
+Our v1-v2 sample files only use `Dialogue` and `Comment` events.
+*(ScriptClub Archive contain v3 files with picture and sound and v4 with command events.)*
 
 Across all v1-v4 files some also have `Wav:` lines with a path to an audio file
 at the beginning. Those lines do not follow the usual format and are not
@@ -282,7 +283,7 @@ following text, instead relying on a fixed argument length.
 In our samples the following are used:
 
 - ``\I`` without any argument
-- ``\F`` with either ``1`` or ``2`` as an argument
+- ``\F`` with either ``1``, ``2`` or ``5`` as an argument
 - ``\n`` without argument
 - ``\N`` without argument
 - ``\C`` with arguments ``1``, ``3`` to ``7`` and ``F``
@@ -325,10 +326,9 @@ This may be just a stylistic choice *(some also use two backticks and single
 quotes each for quoting)*, or indicate curly braces already functioned as inline
 comments if properly paired.
 
-Note: there’s also a single file declaring itself as v2 using
-override-block-less ``\C``s, but this diverges from all other files
-and is presumably just the result of an improper port from v1.
-Similarly a few v4 files have a couple lines with v1-style ``\C`` mixed in
+Note: there are a few odd files using v1-style tags in newer revisions,
+but this diverges from all other files and at least v4.08 does not parse
+those. Presumably they are just the result of an improper port from v1.
 *(e.g. 62886, 2183396)*.
 
 
@@ -443,6 +443,20 @@ Sample Files
 
    2177777 2177778 2237051 2237052 2406573 5643546 5684323 5684324
 
+As well as all SSA files from the
+`ScriptClub.org Archive <https://archive.org/details/scriptclub-archive>`_ containing:
+
+- 832 SSA
+- 1370 JACOsub
+- 687 plain text
+- 166 TurboTitler
+- 160 RealText
+- 140 SMI
+- 109 Phoenix Animation
+- 105 ZeroG
+- many more (individually rarer) file extensions
+
+
 Missing pieces
 --------------
 
@@ -554,6 +568,12 @@ Settings
                                throughout v1, v2 and v3’s manual while other descriptions got updated.
                                Also the user guide suggest just setting shadow/border width to 0 already disables
                                them completely, meaning ``FontEffect=0`` as a disable would be superfluous.
+
+.. [#v3Banner] Albeit one ScriptClub Archive v3 sample uses a ``Banner`` effect.
+               It can’t be from a beta build since style lines do not yet split Outline and Shadows
+               which according to the progress report was implemented at least 9 days before ``Banner``.
+               Perhaps a leftover from a downgrade?
+               (file: ``Anime/Anime-Sorted/Youre_Under_Arrest/SSA/yua! tv 9-10 v1.0.ssa``)
 
 .. [#CommentEvent] Ironically libass not parsing ``Comment`` events at all resulted in a message
                    about a “not understood” line being logged for each of them until late 2023.
