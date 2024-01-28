@@ -259,7 +259,7 @@ Note, no variants of ``\c`` for the individual colours existed, only plain ``\c`
 v2
 --
 Prior to v2.99 *all* override tags always applied to the whole (remaining?) line
-*(see remarks for v1)*.
+according to the 2.99 news announcement *(see remarks for v1)*.
 
 Due to missing documentation we don't know what exactly was supported, but in our
 selection of sample files the earliest version containing each of v3’s tags were:
@@ -288,21 +288,22 @@ In our samples the following are used:
 - ``\N`` without argument
 - ``\C`` with arguments ``1``, ``3`` to ``7`` and ``F``
 
-Some sample lines suggest, the effect of those tags is cancelled by ``\\N``, e.g.
-
-::
+Some sample lines suggest, the effect of those tags is cancelled by ``\\N``, e.g.::
 
   Excellent!  I \Iwill\N~ get my hands on it!
   Who in the world \Iare\N~ you?
+  I guess it is \Ngetting dark
 
-Others suggest this is not the case for ``\n`` linebreaks
-
-::
+Others suggest this is not the case for ``\n`` linebreaks::
 
   \IAnyways, Rikako didn't pay the money back. \nNot even at the "Golden Week". \n\CF(Vacation - 1st week of May)
   \ILet our souls fall to the earth;\nLive as one with the winds.
   \IFrom now on, I'll\nforget that I'm a girl.
   \C5Gamlin ? You're on\nthe Riviera, right ?
+
+And finally::
+
+  -~Laputa~-\n\N\F1Castle in the Sky
 
 The above and more samples also strongly suggests, override tags only take
 effect _after_ their placement and *not* for the whole preceding line.
@@ -312,8 +313,10 @@ render them and no documentation. One plausible albeit entirely made-up
 interpretation (drawing from similarity to later versions):
 
 - ``\I`` either enables italic or flips the italic setting from the style
-- ``\n`` and ``\N`` are both forced linebreaks with the latter terminating override effects
-  *(until v4 later versions exclusively use lowercase)*
+- ``\N`` sets the font style to “normal”, i.e. upright.
+  It might also reset other override effects (and *maaayyybeee* bold+italic from the style,
+  but while this fits samples without a preceding tag, it would look odd on others)
+- ``\n`` is a forced linebreak
 - ``\C`` chooses between predefined colour values. Those values cannot come from
   the style since we have sample files using this without any styles or with fewer
   style colours (4 per style) than the used argument values.
@@ -325,6 +328,12 @@ uses curly braces in the event text pair a curly brace with a round bracket.
 This may be just a stylistic choice *(some also use two backticks and single
 quotes each for quoting)*, or indicate curly braces already functioned as inline
 comments if properly paired.
+
+Furthermore, it seems probable ``~`` was a (non-breaking?) space used for positioning.
+There is no mention of this in the available docs, BAKAsubs does not parse it and as of
+Sub Station Alpha v4.08, ``~`` is only a regular character for sure.
+(In v4.08 whitespace is trimmed from the event text, but not from each line,
+allowing regular spaces to be used for positioning)
 
 Note: there are a few odd files using v1-style tags in newer revisions,
 but this diverges from all other files and at least v4.08 does not parse
