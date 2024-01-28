@@ -264,13 +264,13 @@ Prior to v2.99 *all* override tags always applied to the whole (remaining?) line
 Due to missing documentation we don't know what exactly was supported, but in our
 selection of sample files the earliest version containing each of v3’s tags were:
 
-- ``\k``:   -
+- ``\k``:   v3
 - ``\a``:   v2
 - ``\c``:   v2
 - ``\fs``:  v2
 - ``\fn``:  v2
 - ``\i``:   v2
-- ``\b``:   -
+- ``\b``:   v3
 - ``\n``:   v1
 
 v1
