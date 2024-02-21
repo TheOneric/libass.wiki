@@ -116,8 +116,9 @@ Otherwise it MUST be set to `None`.
 <sup name="f_ycbcr">[ycbcr](#ft_ycbcr)</sup>
 
 Following these instructions will ensure, the final colours effectively exactly
-match the sRGB values specified in ASS. Diverging from this, will lead to colours
-being mangled as described in `ass_types.h`.
+match the RGB values specified in ASS. Diverging from this, will lead to
+unmapped colours being mangled as described in `ass_types.h`.
+*(But colour primaries and tone mapping will always follow the video colourspace regardless)*
 
 When porting an existing script to a new video:
  - if the script + original video followed the guidelines here or specifies
