@@ -9,6 +9,8 @@ Tracking pending ABI/API changes which aren't worth a break on their own and a "
 
 **API wishlist in case there needs to be larger break anyway:**
 
+ - Split `ass_set_margins` into two distinct interfaces to allow
+   pan&scan and use of any remaining monitor margins at the same time
  - Prefix all public macros and enums with `ASS_`. Currently the image type in `ass.h` and almost everything from `ass_types.h` lacks such a prefix.
  - Use more correct types, like `size__t` instead of `int` for element counts, correct signedness,
    don't use `int`, which is only >= 16bits for `ass_library_version` which already currently requires at least 32 bits, etc
