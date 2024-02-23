@@ -63,7 +63,7 @@ With libass you can use the special header `Kerning: yes` in `[Script Info]` to 
 *VSFilter will simply ignore this and apply GDI's poorly documented [heuristic](https://github.com/libass/libass/issues/237#issuecomment-241070415) of not kerning simple scripts but [sometimes kerning text involving complex scripts](https://github.com/libass/libass/issues/237#issuecomment-240568691). If your file contains typesets some things may break with/without kerning.  
 In absence of typesets, this should probably be the safe to use.
 
-> **HACK:** You can enable kerning and ligatures in *VSFilter by using a subset font that lacks any glyph for U+0022, the straight quotation mark. Use curved quotation marks instead, which will make your text look better anyway (assuming a good font).
+> **HACK:** You can enable ligatures and GPOS kerning in *VSFilter by using a subset font that lacks any glyph for U+0022, the straight quotation mark. Use curved quotation marks instead, which will make your text look better anyway (assuming a good font).
 
 ## Ligatures
 _**[soft-break]**_  
@@ -73,7 +73,7 @@ Problems may arise the other way around, when broken fonts are being used. If th
 
 > **NOTE:** <a href="https://github.com/libass/libass/issues/136">It is being discussed</a> if this behaviour should be able to be toggled off with, or even guarded behind a `[Script Info]` header like with Kerning (requiring explicit enabling). If you are relying on this now, your script may soft-break in future libass versions should this header be opt-in instead of opt-out.
 
-> **HACK:** You can enable kerning and ligatures in *VSFilter by using a subset font that lacks any glyph for U+0022, the straight quotation mark. Use curved quotation marks instead, which will make your text look better anyway (assuming a good font).
+> **HACK:** You can enable ligatures and GPOS kerning in *VSFilter by using a subset font that lacks any glyph for U+0022, the straight quotation mark. Use curved quotation marks instead, which will make your text look better anyway (assuming a good font).
 
 
 ## Language
