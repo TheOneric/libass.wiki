@@ -5,7 +5,7 @@
    * [ ] It must be on their GitHub account. This will ensure that GitHub shows the tag object as “verified”.
    * [ ] It should be on other well-known key servers.
 3. [ ] Make the release commit locally, using “Release _version_” as the commit subject:
-   * [ ] Update the public version number in `configure.ac`.
+   * [ ] Update the public version number in `RELEASEVERSION`.
    * [ ] Update `LIBASS_VERSION` (which directly corresponds to the public version number) in `libass/ass.h`.
    * [ ] [Update the libtool version number](http://www.gnu.org/software/libtool/manual/html_node/Updating-version-info.html) in `libass/Makefile.am`.
      * If old program binaries don’t work with the new library, increment _current_ and reset _revision_ and _age_ to 0.
