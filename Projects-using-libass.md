@@ -1,0 +1,21 @@
+The following projects/companies use libass:
+
+- [MPlayer](http://www.mplayerhq.hu/)
+- [mplayer2](http://www.mplayer2.org/)
+- [mpv](http://mpv.io/)
+- [VLC](http://www.videolan.org/)
+- [GStreamer](http://gstreamer.freedesktop.org/) (assrender plugin)
+- [FFmpeg](http://ffmpeg.org/)
+  - [Libav](http://libav.org/) (unmaintained)
+- [Aegisub](http://www.aegisub.org/)
+- [Kodi (XBMC)](http://kodi.tv/)
+- [avidemux](http://fixounet.free.fr/avidemux/)
+- [ass2bdnxml (BD subtitle encoder)](https://github.com/Masaiki/ass2bdnxml)
+- [HandBrake](http://handbrake.fr/)
+- [MX Player](https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.ad)
+- [QMPlay2](http://zaps166.sourceforge.net/?app=QMPlay2)
+- [SubtitlesOctopus](https://github.com/libass/JavascriptSubtitlesOctopus) (JavaScript ASS via wasm libass)
+  - [Crunchyroll](http://www.crunchyroll.com/) uses SubtitlesOctopus
+- [AssRender for Avisynth(+)](http://avisynth.nl/index.php/AssRender)
+  - [VapourSynth version](https://github.com/AmusementClub/assrender) (with additional parameters)
+- [VapourSynth’s subtext](https://github.com/vapoursynth/subtext)
