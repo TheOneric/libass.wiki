@@ -224,6 +224,10 @@ and MUST be attached to the final release.
   It is used later to refer to and use the defined style.
 - `Fontname` sets the family name of the desired font. MUST NOT be longer than
    31 characters and the font’s family names MUST match on all platforms.
+- `Fontsize` floating point; sets the line height of text.
+  You MUST NOT use values larger than `511`; if you need larger values apply scaling tags instead.
+  Due to [compatibility issues](https://github.com/libass/libass/issues/618)
+  negative values should be avoided too at the moment.
 - `Spacing`: floating point; applies spacing between each glyph.
    It is not advisable to use this with scripts depending on complex shaping.
 - `BorderStyle` may be either `1` for regular outlines expanding the
@@ -389,6 +393,9 @@ and their general behaviour can be found with examples and images in
 [Aegisub’s documentation](https://aegisub.org/docs/latest/ass_tags/).
 
 `\fe` MUST NOT be used and `\blur` SHOULD be preferred over `\be`.
+
+`\fs` has the same restriction with regard to maximum size and negative values as `Fontsize`.
+This also applies to values computed via `+`/`-` relative scales.
 
 `\kt` allows to set the *start* time of the next karaoke syllable relative to the event’s start.
 <sup name="f_ktLibassSupport">[ktLibassSupport](#ft_ktLibassSupport)</sup>
