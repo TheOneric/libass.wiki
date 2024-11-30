@@ -172,7 +172,7 @@ If present, must be set to either<sup name="f_q3"><a href="#ft_q3">q3</a></sup>
   No attempt is made to equalise line lengths.
 - `2`: Lines are never broken automatically, but
   both `\N` and `\n` are treated as forced linebreaks.
-  *(Typesets should activate this mode via `\q`, but unless doing a pure Sign&Song script it probably doesn't make much sense to enable this globally)*
+  *(Typesets should activate this mode via `\q` even if already et globally)*
 
 `\N` always inserts a forced linebreak regardless of mode.
 The following table summarises how all three relevant codepoints behave per mode.
