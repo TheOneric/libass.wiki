@@ -164,14 +164,24 @@ Optional, set the global default line-wrapping behaviour.
 Events can individually override this default using the `\q` tag.
 
 If present, must be set to either<sup name="f_q3"><a href="#ft_q3">q3</a></sup>
-- `0`: Overflowing lines are automatically broken on ASCII whitespace `0x20` or
-  explicit `\n`. Line length is attempted to be kept roughly equal.
+- `0`: Overflowing lines are automatically broken on `U+0020` (ASCII whitespace)
+  or `\n`. Line length is attempted to be kept roughly equal.
   *(This is the default if the header doesn’t appear)*
-- `1`: Overflowing lines are automatically broken on ASCII whitespace `0x20` or
-  explicit `\n` exactly before the word causing an overflow.
+- `1`: Overflowing lines are automatically broken on `U+0020`
+  or `\n` exactly before the word causing an overflow.
   No attempt is made to equalise line lengths.
-- `2`: Lines are never broken automatically, only explicitly forced `\N` breaks occur.
+- `2`: Lines are never broken automatically, but
+  both `\N` and `\n` are treated as forced linebreaks.
   *(Typesets should activate this mode via `\q`, but unless doing a pure Sign&Song script it probably doesn't make much sense to enable this globally)*
+
+`\N` always inserts a forced linebreak regardless of mode.
+The following table summarises how all three relevant codepoints behave per mode.
+
+| mode  | `U+0020` | `\n` | `\N` |
+|-------|----------|------|------|
+| `\q0` | auto | auto | forced |
+| `\q1` | auto | auto | forced |
+| `\q2` | *(no break)* | forced | forced |
 
 ### Informational Headers
 
